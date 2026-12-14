@@ -1,0 +1,152 @@
+<?php
+
+use App\Http\Controllers\ProfilDesaController;
+use App\Http\Controllers\ResepController;
+use App\Http\Controllers\TanamanController;
+use App\Http\Controllers\TransaksiDanaController;
+use App\Models\ProfilDesa;
+use App\Models\Resep;
+use App\Models\Tanaman;
+use App\Models\TransaksiDana;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Halaman Pengunjung (Read-Only)
+|--------------------------------------------------------------------------
+*/
+Route::get('/', function () {
+    $profils = ProfilDesa::latest()->get();
+    $tanamans = Tanaman::latest()->take(6)->get();
+    $reseps = Resep::with('tanaman')->latest()->take(3)->get();
+    $totalTanaman = Tanaman::count();
+    $totalResep = Resep::count();
+
+    return view('home.index', [
+        'activeTab' => 'home',
+        'profils' => $profils,
+        'tanamans' => $tanamans,
+        'reseps' => $reseps,
+        'totalTanaman' => $totalTanaman,
+        'totalResep' => $totalResep,
+    ]);
+})->name('home');
+
+Route::get('/profil-desa', function () {
+    $profils = ProfilDesa::latest()->get();
+
+    return view('home.index', [
+        'activeTab' => 'profil',
+        'profils' => $profils,
+        'tanamans' => Tanaman::latest()->take(6)->get(),
+        'reseps' => Resep::with('tanaman')->latest()->take(3)->get(),
+        'totalTanaman' => Tanaman::count(),
+        'totalResep' => Resep::count(),
+    ]);
+})->name('pengunjung.profil');
+
+Route::get('/tanaman-obat', function (Request $request) {
+    $query = Tanaman::with('reseps')->latest();
+
+    if ($request->filled('q')) {
+        $search = $request->string('q')->toString();
+        $query->where(function ($q) use ($search) {
+            $q->where('nama_tanaman', 'like', "%{$search}%")
+                ->orWhere('nama_ilmiah', 'like', "%{$search}%")
+                ->orWhere('manfaat', 'like', "%{$search}%");
+        });
+    }
+
+    if ($request->filled('kategori')) {
+        $query->where('kategori', $request->string('kategori')->toString());
+    }
+
+    return view('home.index', [
+        'activeTab' => 'tanaman',
+        'profils' => ProfilDesa::latest()->get(),
+        'tanamans' => $query->get(),
+        'reseps' => Resep::with('tanaman')->latest()->get(),
+        'totalTanaman' => Tanaman::count(),
+        'totalResep' => Resep::count(),
+        'filterKategori' => $request->string('kategori')->toString(),
+        'searchQuery' => $request->string('q')->toString(),
+    ]);
+})->name('pengunjung.tanaman');
+
+Route::get('/resep-herbal', function () {
+    return view('home.index', [
+        'activeTab' => 'resep',
+        'profils' => ProfilDesa::latest()->get(),
+        'tanamans' => Tanaman::latest()->get(),
+        'reseps' => Resep::with('tanaman')->latest()->get(),
+        'totalTanaman' => Tanaman::count(),
+        'totalResep' => Resep::count(),
+    ]);
+})->name('pengunjung.resep');
+
+Route::get('/dana-desa', function (Request $request) {
+    $query = TransaksiDana::orderByDesc('tanggal_transaksi')->orderByDesc('id');
+
+    if ($request->filled('bulan')) {
+        $query->whereMonth('tanggal_transaksi', (int) $request->input('bulan'));
+    }
+
+    if ($request->filled('tahun')) {
+        $query->whereYear('tanggal_transaksi', (int) $request->input('tahun'));
+    }
+
+    $totalPemasukan = (float) TransaksiDana::where('jenis_transaksi', 'pemasukan')->sum('jumlah_dana');
+    $totalPengeluaran = (float) TransaksiDana::where('jenis_transaksi', 'pengeluaran')->sum('jumlah_dana');
+    $saldoAkhir = $totalPemasukan - $totalPengeluaran;
+
+    $labels = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    $masukBulanan = array_fill(0, 12, 0.0);
+    $keluarBulanan = array_fill(0, 12, 0.0);
+
+    foreach (TransaksiDana::all() as $row) {
+        $idx = (int) $row->tanggal_transaksi->format('n') - 1;
+        if ($idx >= 0 && $idx < 12) {
+            $juta = round(((float) $row->jumlah_dana) / 1000000, 2);
+            if ($row->jenis_transaksi === 'pemasukan') {
+                $masukBulanan[$idx] += $juta;
+            } else {
+                $keluarBulanan[$idx] += $juta;
+            }
+        }
+    }
+
+    return view('home.index', [
+        'activeTab' => 'dana',
+        'profils' => ProfilDesa::latest()->get(),
+        'tanamans' => Tanaman::latest()->take(6)->get(),
+        'reseps' => Resep::with('tanaman')->latest()->take(3)->get(),
+        'totalTanaman' => Tanaman::count(),
+        'totalResep' => Resep::count(),
+        'transaksis' => $query->get(),
+        'totalPemasukan' => $totalPemasukan,
+        'totalPengeluaran' => $totalPengeluaran,
+        'saldoAkhir' => $saldoAkhir,
+        'filterBulan' => $request->input('bulan'),
+        'filterTahun' => $request->input('tahun'),
+        'chartData' => [
+            'labels' => $labels,
+            'pemasukan' => $masukBulanan,
+            'pengeluaran' => $keluarBulanan,
+        ],
+    ]);
+})->name('pengunjung.dana');
+
+/*
+|--------------------------------------------------------------------------
+| Halaman Admin & Resource CRUD
+|--------------------------------------------------------------------------
+*/
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', [TransaksiDanaController::class, 'dashboard'])->name('dashboard');
+
+    Route::resource('profil', ProfilDesaController::class);
+    Route::resource('tanaman', TanamanController::class);
+    Route::resource('resep', ResepController::class);
+    Route::resource('dana', TransaksiDanaController::class);
+});
