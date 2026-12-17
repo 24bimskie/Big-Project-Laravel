@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard Admin - Sistem Informasi Desa Wisata Herbal')
+@section('title', 'Dashboard Admin - andoherb')
 @section('page-title', 'Dashboard Utama')
 @section('page-subtitle', 'Ringkasan data wisata herbal, katalog biofarmaka, dan transparansi anggaran desa')
 

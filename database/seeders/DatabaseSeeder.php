@@ -19,6 +19,25 @@ class DatabaseSeeder extends Seeder
                 'alamat' => 'Jl. Raya Wisata Herbal Km. 12, Dusun Argomulyo',
                 'jarak_tempuh' => '24 km (± 45 menit dari pusat kota)',
                 'informasi_wisata' => 'Tersedia paket edukasi budidaya tanaman obat keluarga (TOGA), tur kebun pembibitan organik, serta kelas meracik wedang herbal tradisional setiap hari pukul 07.30 – 16.30 WIB.',
+                'jam_operasional' => 'Setiap hari, 07.30 – 16.30 WIB',
+                'nomor_telepon' => '+62 812-3456-7890',
+                'email' => 'sekretariat@desawisataherbal.id',
+                'luas_wilayah' => '4,5 Ha',
+                'jumlah_penduduk' => 1250,
+                'visi_misi' => 'Melestarikan tanaman biofarmaka sekaligus memberdayakan masyarakat melalui pendidikan, wisata, dan pengolahan herbal berkelanjutan.',
+                'is_utama' => true,
+            ]);
+        } else {
+            $profilUtama = ProfilDesa::latest()->first();
+            ProfilDesa::query()->update(['is_utama' => false]);
+            $profilUtama->update([
+                'jam_operasional' => 'Setiap hari, 07.30 – 16.30 WIB',
+                'nomor_telepon' => '+62 812-3456-7890',
+                'email' => 'sekretariat@desawisataherbal.id',
+                'luas_wilayah' => '4,5 Ha',
+                'jumlah_penduduk' => 1250,
+                'visi_misi' => 'Melestarikan tanaman biofarmaka sekaligus memberdayakan masyarakat melalui pendidikan, wisata, dan pengolahan herbal berkelanjutan.',
+                'is_utama' => true,
             ]);
         }
 

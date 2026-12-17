@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Tambah Resep Herbal - Admin Desa Wisata Herbal')
+@section('title', 'Tambah Resep Herbal - andoherb')
 @section('page-title', 'Tambah Resep Herbal')
 @section('page-subtitle', 'Tambahkan resep racikan herbal dan hubungkan dengan tanaman obat')
 

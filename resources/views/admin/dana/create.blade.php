@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Tambah Transaksi Dana Desa - Admin Desa Wisata Herbal')
+@section('title', 'Tambah Transaksi Dana Desa - andoherb')
 @section('page-title', 'Tambah Transaksi Dana Desa')
 @section('page-subtitle', 'Catat transaksi pemasukan atau pengeluaran anggaran desa wisata')
 

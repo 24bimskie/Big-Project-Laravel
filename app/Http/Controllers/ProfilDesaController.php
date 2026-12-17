@@ -10,16 +10,30 @@ use Illuminate\View\View;
 
 class ProfilDesaController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $profils = ProfilDesa::latest()->get();
+        $query = ProfilDesa::orderByDesc('is_utama')->orderByDesc('id');
 
-        return view('admin.profil.index', compact('profils'));
+        if ($request->filled('q')) {
+            $search = $request->string('q')->toString();
+            $query->where(function ($where) use ($search) {
+                $where->where('nama_desa', 'like', "%{$search}%")
+                    ->orWhere('deskripsi_desa', 'like', "%{$search}%")
+                    ->orWhere('alamat', 'like', "%{$search}%");
+            });
+        }
+
+        $profils = $query->paginate(5)->withQueryString();
+        $editing = $request->filled('edit')
+            ? ProfilDesa::find($request->integer('edit'))
+            : null;
+
+        return view('admin.profil.index', compact('profils', 'editing'));
     }
 
-    public function create(): View
+    public function create(): RedirectResponse
     {
-        return view('admin.profil.create');
+        return redirect()->to(route('admin.profil.index') . '#formProfil');
     }
 
     public function store(Request $request): RedirectResponse
@@ -30,11 +44,24 @@ class ProfilDesaController extends Controller
             'alamat' => ['required', 'string', 'max:255'],
             'jarak_tempuh' => ['required', 'string', 'max:150'],
             'informasi_wisata' => ['nullable', 'string'],
+            'jam_operasional' => ['nullable', 'string', 'max:150'],
+            'maps_url' => ['nullable', 'url', 'max:2048'],
+            'nomor_telepon' => ['nullable', 'string', 'max:30'],
+            'email' => ['nullable', 'email', 'max:150'],
+            'luas_wilayah' => ['nullable', 'string', 'max:100'],
+            'jumlah_penduduk' => ['nullable', 'integer', 'min:0'],
+            'visi_misi' => ['nullable', 'string'],
+            'is_utama' => ['nullable', 'boolean'],
             'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
+        $validated['is_utama'] = $request->boolean('is_utama');
 
         if ($request->hasFile('foto')) {
             $validated['foto'] = $request->file('foto')->store('profil-desa', 'public');
+        }
+
+        if ($validated['is_utama']) {
+            ProfilDesa::query()->update(['is_utama' => false]);
         }
 
         ProfilDesa::create($validated);
@@ -44,16 +71,14 @@ class ProfilDesaController extends Controller
             ->with('success', 'Data profil desa wisata berhasil ditambahkan.');
     }
 
-    public function show(ProfilDesa $profil): View
+    public function show(ProfilDesa $profil): RedirectResponse
     {
-        return view('admin.profil.index', [
-            'profils' => collect([$profil]),
-        ]);
+        return redirect()->to(route('admin.profil.index', ['edit' => $profil->id]) . '#formProfil');
     }
 
-    public function edit(ProfilDesa $profil): View
+    public function edit(ProfilDesa $profil): RedirectResponse
     {
-        return view('admin.profil.edit', compact('profil'));
+        return redirect()->to(route('admin.profil.index', ['edit' => $profil->id]) . '#formProfil');
     }
 
     public function update(Request $request, ProfilDesa $profil): RedirectResponse
@@ -64,8 +89,21 @@ class ProfilDesaController extends Controller
             'alamat' => ['required', 'string', 'max:255'],
             'jarak_tempuh' => ['required', 'string', 'max:150'],
             'informasi_wisata' => ['nullable', 'string'],
+            'jam_operasional' => ['nullable', 'string', 'max:150'],
+            'maps_url' => ['nullable', 'url', 'max:2048'],
+            'nomor_telepon' => ['nullable', 'string', 'max:30'],
+            'email' => ['nullable', 'email', 'max:150'],
+            'luas_wilayah' => ['nullable', 'string', 'max:100'],
+            'jumlah_penduduk' => ['nullable', 'integer', 'min:0'],
+            'visi_misi' => ['nullable', 'string'],
+            'is_utama' => ['nullable', 'boolean'],
             'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
+        $validated['is_utama'] = $request->boolean('is_utama');
+
+        if ($validated['is_utama']) {
+            ProfilDesa::query()->where('id', '!=', $profil->id)->update(['is_utama' => false]);
+        }
 
         if ($request->hasFile('foto')) {
             if ($profil->foto && Storage::disk('public')->exists($profil->foto)) {

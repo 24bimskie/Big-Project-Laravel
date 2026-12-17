@@ -5,7 +5,7 @@
                 <i data-lucide="sprout"></i>
             </span>
             <span class="logo-text-group">
-                <span class="logo-title">Desa Wisata Herbal</span>
+                <span class="logo-title">andoherb</span>
                 <span class="logo-subtitle">Sistem Informasi Edukasi Tanaman Obat</span>
             </span>
         </a>

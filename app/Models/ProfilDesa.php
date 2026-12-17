@@ -18,8 +18,23 @@ class ProfilDesa extends Model
         'alamat',
         'jarak_tempuh',
         'informasi_wisata',
+        'jam_operasional',
+        'maps_url',
+        'nomor_telepon',
+        'email',
+        'luas_wilayah',
+        'jumlah_penduduk',
+        'visi_misi',
+        'is_utama',
         'foto',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'is_utama' => 'boolean',
+        ];
+    }
 
     public function getFotoUrlAttribute(): string
     {

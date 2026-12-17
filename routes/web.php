@@ -17,24 +17,34 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 Route::get('/', function () {
-    $profils = ProfilDesa::latest()->get();
-    $tanamans = Tanaman::latest()->take(6)->get();
-    $reseps = Resep::with('tanaman')->latest()->take(3)->get();
+    $profil = ProfilDesa::where('is_utama', true)->first() ?? ProfilDesa::latest()->first();
     $totalTanaman = Tanaman::count();
     $totalResep = Resep::count();
 
+    // Format ringkas: 42800000 -> "Rp 42.8 Jt", 1500000000 -> "Rp 1.5 M"
+    $totalPemasukan = (float) TransaksiDana::where('jenis_transaksi', 'pemasukan')->sum('jumlah_dana');
+    if ($totalPemasukan >= 1000000000) {
+        $danaRingkas = 'Rp ' . number_format($totalPemasukan / 1000000000, 1, '.', '') . ' M';
+    } elseif ($totalPemasukan >= 1000000) {
+        $danaRingkas = 'Rp ' . number_format($totalPemasukan / 1000000, 1, '.', '') . ' Jt';
+    } else {
+        $danaRingkas = 'Rp ' . number_format($totalPemasukan, 0, ',', '.');
+    }
+
     return view('home.index', [
-        'activeTab' => 'home',
-        'profils' => $profils,
-        'tanamans' => $tanamans,
-        'reseps' => $reseps,
+        'activeTab'    => 'home',
+        'profil'       => $profil,
+        'profils'      => ProfilDesa::orderByDesc('is_utama')->latest()->get(),
+        'tanamans'     => Tanaman::latest()->take(6)->get(),
+        'reseps'       => Resep::with('tanaman')->latest()->take(3)->get(),
         'totalTanaman' => $totalTanaman,
-        'totalResep' => $totalResep,
+        'totalResep'   => $totalResep,
+        'danaRingkas'  => $danaRingkas,
     ]);
 })->name('home');
 
 Route::get('/profil-desa', function () {
-    $profils = ProfilDesa::latest()->get();
+    $profils = ProfilDesa::orderByDesc('is_utama')->latest()->get();
 
     return view('home.index', [
         'activeTab' => 'profil',

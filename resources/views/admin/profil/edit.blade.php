@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Edit Profil Desa - Admin Desa Wisata Herbal')
+@section('title', 'Edit Profil Desa - andoherb')
 @section('page-title', 'Edit Profil Desa')
 @section('page-subtitle', 'Perbarui informasi desa wisata, lokasi, jarak tempuh, dan foto')
 
@@ -45,6 +45,51 @@
                         <span class="form-error">{{ $message }}</span>
                     @enderror
                 </div>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="jam_operasional" class="form-label">Jam Operasional</label>
+                    <input type="text" id="jam_operasional" name="jam_operasional" value="{{ old('jam_operasional', $profil->jam_operasional) }}" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="maps_url" class="form-label">Link Google Maps</label>
+                    <input type="url" id="maps_url" name="maps_url" value="{{ old('maps_url', $profil->maps_url) }}" class="form-control">
+                </div>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="nomor_telepon" class="form-label">Nomor Telepon</label>
+                    <input type="text" id="nomor_telepon" name="nomor_telepon" value="{{ old('nomor_telepon', $profil->nomor_telepon) }}" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Desa</label>
+                    <input type="email" id="email" name="email" value="{{ old('email', $profil->email) }}" class="form-control">
+                </div>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="luas_wilayah" class="form-label">Luas Wilayah</label>
+                    <input type="text" id="luas_wilayah" name="luas_wilayah" value="{{ old('luas_wilayah', $profil->luas_wilayah) }}" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="jumlah_penduduk" class="form-label">Jumlah Penduduk</label>
+                    <input type="number" id="jumlah_penduduk" name="jumlah_penduduk" value="{{ old('jumlah_penduduk', $profil->jumlah_penduduk) }}" class="form-control" min="0">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="visi_misi" class="form-label">Visi &amp; Misi</label>
+                <textarea id="visi_misi" name="visi_misi" rows="3" class="form-control">{{ old('visi_misi', $profil->visi_misi) }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">
+                    <input type="checkbox" name="is_utama" value="1" {{ old('is_utama', $profil->is_utama) ? 'checked' : '' }}>
+                    Jadikan profil utama
+                </label>
             </div>
 
             <div class="form-group">

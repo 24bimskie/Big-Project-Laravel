@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Sistem Informasi Desa Wisata Edukasi Tanaman Herbal')
+@section('title', 'andoherb')
 
 @section('content')
 
@@ -45,7 +45,7 @@
                     <span class="hero-stat-label">Ramuan Herbal Terstandar</span>
                 </div>
                 <div class="hero-stat-card">
-                    <span class="hero-stat-value">4,5 Ha</span>
+                    <span class="hero-stat-value">{{ $profilUtama->luas_wilayah ?? '4,5 Ha' }}</span>
                     <span class="hero-stat-label">Luas Kebun Edukasi Organik</span>
                 </div>
                 <div class="hero-stat-card">
@@ -124,6 +124,12 @@
                             <div>
                                 <span class="info-tile-label">Alamat Lengkap</span>
                                 <p class="info-tile-value">{{ $utama->alamat ?? 'Jl. Raya Wisata Herbal Km. 12, Desa Edukasi Asri' }}</p>
+                                @if ($utama && $utama->maps_url)
+                                    <a href="{{ $utama->maps_url }}" target="_blank" rel="noopener" class="link-arrow-forest">
+                                        <span>Buka di Google Maps</span>
+                                        <i data-lucide="external-link"></i>
+                                    </a>
+                                @endif
                             </div>
                         </div>
                         <div class="grid-2-col-tight">
@@ -138,7 +144,7 @@
                                 <i data-lucide="clock"></i>
                                 <div>
                                     <span class="info-tile-label">Jam Operasional</span>
-                                    <p class="info-tile-value">Setiap Hari, 07.30 – 16.30 WIB</p>
+                                    <p class="info-tile-value">{{ $utama->jam_operasional ?? 'Setiap Hari, 07.30 – 16.30 WIB' }}</p>
                                 </div>
                             </div>
                         </div>

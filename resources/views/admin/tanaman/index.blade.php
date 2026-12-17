@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Kelola Tanaman Herbal - Admin Desa Wisata Herbal')
+@section('title', 'Kelola Tanaman Herbal - andoherb')
 @section('page-title', 'Kelola Tanaman Herbal')
 @section('page-subtitle', 'Kelola katalog tanaman obat, nama ilmiah, kategori, manfaat, dan foto')
 

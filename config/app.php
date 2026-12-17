@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'name' => env('APP_NAME', 'Sistem Informasi Desa Wisata Edukasi Tanaman Herbal'),
+    'name' => env('APP_NAME', 'andoherb'),
     'env' => env('APP_ENV', 'local'),
     'debug' => (bool) env('APP_DEBUG', true),
     'url' => env('APP_URL', 'http://localhost'),

@@ -6,10 +6,10 @@
                     <span class="logo-icon-box">
                         <i data-lucide="sprout"></i>
                     </span>
-                    <span class="footer-brand-title">Desa Wisata Herbal</span>
+                    <span class="footer-brand-title">andoherb</span>
                 </div>
                 <p class="footer-desc">
-                    Sistem Informasi Desa Wisata Edukasi Tanaman Herbal. Mengembangkan agrowisata berkelanjutan, pelestarian tanaman obat keluarga, dan transparansi anggaran desa.
+                    andoherb. Mengembangkan agrowisata berkelanjutan, pelestarian tanaman obat keluarga, dan transparansi anggaran desa.
                 </p>
             </div>
 
@@ -27,15 +27,15 @@
             <div class="footer-col">
                 <h4 class="footer-heading">Kontak &amp; Sekretariat Desa</h4>
                 <ul class="footer-list">
-                    <li><i data-lucide="map-pin"></i> Jl. Raya Wisata Herbal Km. 12, Desa Edukasi Asri</li>
-                    <li><i data-lucide="phone"></i> +62 812-3456-7890</li>
-                    <li><i data-lucide="mail"></i> sekretariat@desawisataherbal.id</li>
+                    <li><i data-lucide="map-pin"></i> {{ $profilUtama->alamat ?? 'Jl. Raya Wisata Herbal Km. 12, Desa Edukasi Asri' }}</li>
+                    <li><i data-lucide="phone"></i> {{ $profilUtama->nomor_telepon ?? '+62 812-3456-7890' }}</li>
+                    <li><i data-lucide="mail"></i> {{ $profilUtama->email ?? 'sekretariat@desawisataherbal.id' }}</li>
                 </ul>
             </div>
         </div>
 
         <div class="footer-bottom">
-            <span>&copy; {{ date('Y') }} Sistem Informasi Desa Wisata Edukasi Tanaman Herbal.</span>
+            <span>&copy; {{ date('Y') }} andoherb.</span>
             <span>Dibangun dengan Laravel 13, Blade &amp; MySQL</span>
         </div>
     </div>

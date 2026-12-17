@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Kelola Resep Herbal - Admin Desa Wisata Herbal')
+@section('title', 'Kelola Resep Herbal - andoherb')
 @section('page-title', 'Kelola Resep Herbal')
 @section('page-subtitle', 'Kelola resep olahan tradisional, bahan, cara pembuatan, keamanan, dan foto')
 
