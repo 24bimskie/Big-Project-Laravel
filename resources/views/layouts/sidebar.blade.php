@@ -5,7 +5,7 @@
                 <i data-lucide="sprout"></i>
             </div>
             <div>
-                <div class="sidebar-brand-title">Admin Desa Herbal</div>
+                <div class="sidebar-brand-title">Pengelola Desa</div>
                 <div class="sidebar-brand-sub">Kelola Data &amp; Anggaran</div>
             </div>
         </div>
@@ -37,7 +37,7 @@
     <div class="sidebar-footer">
         <a href="{{ route('home') }}" class="sidebar-logout-btn">
             <i data-lucide="log-out"></i>
-            <span>Keluar ke Halaman Utama</span>
+            <span>Keluar</span>
         </a>
     </div>
 </aside>
