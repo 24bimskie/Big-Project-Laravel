@@ -880,7 +880,7 @@ img {
     align-items: center;
 }
 
-.filter-input-group i {
+.filter-input-group svg {
     position: absolute;
     left: 14px;
     color: var(--text-muted);

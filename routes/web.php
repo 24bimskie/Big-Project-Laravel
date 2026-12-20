@@ -84,14 +84,28 @@ Route::get('/tanaman-obat', function (Request $request) {
     ]);
 })->name('pengunjung.tanaman');
 
-Route::get('/resep-herbal', function () {
+Route::get('/resep-herbal', function (Request $request) {
+    $query = Resep::with('tanaman')->latest();
+
+    if ($request->filled('q')) {
+        $search = $request->string('q')->toString();
+
+        $query->where(function ($q) use ($search) {
+            $q->where('nama_resep', 'like', "%{$search}%")
+                ->orWhereHas('tanaman', function ($tanaman) use ($search) {
+                    $tanaman->where('nama_tanaman', 'like', "%{$search}%");
+                });
+        });
+    }
+
     return view('home.index', [
         'activeTab' => 'resep',
         'profils' => ProfilDesa::latest()->get(),
         'tanamans' => Tanaman::latest()->get(),
-        'reseps' => Resep::with('tanaman')->latest()->get(),
+        'reseps' => $query->get(),
         'totalTanaman' => Tanaman::count(),
         'totalResep' => Resep::count(),
+        'searchQuery' => $request->string('q')->toString(),
     ]);
 })->name('pengunjung.resep');
 

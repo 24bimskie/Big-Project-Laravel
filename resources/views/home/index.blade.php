@@ -348,8 +348,21 @@
             <div class="page-intro-header">
                 <span class="section-eyebrow">Racikan Tradisional</span>
                 <h1 class="page-main-title">Katalog Resep &amp; Olahan Herbal</h1>
-                <p class="section-desc">Panduan meracik olahan herbal khas desa wisata lengkap dengan bahan utama, langkah pembuatan, dan informasi keamanan penggunaan.</p>
+                <p class="section-desc">Panduan meracik olahan herbal khas desa Andongrejo lengkap dengan bahan utama, langkah pembuatan, dan informasi keamanan penggunaan.</p>
             </div>
+
+            <form action="{{ route('pengunjung.resep') }}" method="GET" class="visitor-resep-search">
+                <div class="visitor-resep-search-field">
+                    <i data-lucide="search"></i>
+                    <input type="text" name="q" value="{{ $searchQuery ?? '' }}" placeholder="Cari nama resep atau tanaman herbal...">
+                </div>
+
+                <button type="submit" class="visitor-resep-search-button">Cari</button>
+
+                @if (!empty($searchQuery))
+                    <a href="{{ route('pengunjung.resep') }}" class="visitor-resep-reset">Reset</a>
+                @endif
+            </form>
 
             @if ($reseps->isEmpty())
                 <div class="empty-state-card">

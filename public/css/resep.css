@@ -268,7 +268,7 @@
     }
 }
 
-/* Search */
+/* Search Admin */
 .resep-search-form {
     display: flex;
     align-items: center;
@@ -351,5 +351,106 @@
 
     .resep-search-input {
         flex-basis: 100%;
+    }
+}
+
+/* Search Pengunjung */
+.visitor-resep-search {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    margin-top: 30px;
+    margin-bottom: 28px;
+    background-color: var(--surface-white);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+}
+
+.visitor-resep-search-field {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.visitor-resep-search-field svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.visitor-resep-search-field input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 14px 10px 44px;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    font-size: 0.9rem;
+    background-color: var(--bg-cream);
+    color: var(--text-main);
+    outline: none;
+}
+
+.visitor-resep-search-field input:focus {
+    border-color: var(--forest-dark);
+}
+
+.visitor-resep-search-button {
+    background-color: var(--forest-dark);
+    color: #FFFFFF;
+    padding: 11px 24px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.visitor-resep-search-button:hover {
+    background-color: var(--forest-hover);
+}
+
+.visitor-resep-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    border: 1px solid var(--border-soft);
+    border-radius: 11px;
+    background-color: var(--surface-white);
+    color: var(--text-main);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.visitor-resep-reset:hover {
+    background-color: var(--bg-cream-alt);
+}
+
+@media (max-width: 600px) {
+    .visitor-resep-search {
+        flex-wrap: wrap;
+    }
+
+    .visitor-resep-search-field {
+        flex-basis: 100%;
+    }
+
+    .visitor-resep-search-button,
+    .visitor-resep-reset {
+        flex: 1;
     }
 }
