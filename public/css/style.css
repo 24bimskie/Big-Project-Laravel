@@ -1483,6 +1483,10 @@ img {
     border-color: var(--danger-text);
 }
 
+textarea.form-control {
+    resize: none;
+}
+
 .form-hint {
     font-size: 0.78rem;
     color: var(--text-muted);
