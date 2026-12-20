@@ -21,6 +21,19 @@
                 </a>
             </div>
 
+            <form action="{{ route('admin.resep.index') }}" method="GET" class="resep-search-form">
+                <div class="resep-search-input">
+                    <i data-lucide="search"></i>
+                    <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Cari nama resep atau tanaman utama...">
+                </div>
+
+                <button type="submit" class="resep-search-button">Cari</button>
+
+                @if (!empty($search))
+                    <a href="{{ route('admin.resep.index') }}" class="resep-search-reset">Reset</a>
+                @endif
+            </form>
+
             <div class="resep-table-responsive">
                 <table class="resep-table">
                     <thead>
@@ -28,7 +41,7 @@
                             <th>Foto</th>
                             <th>Nama Resep</th>
                             <th>Tanaman Utama</th>
-                            <th>Manfaat</th>
+                            <th>Manfaat & Keamanan</th>
                             <th class="resep-text-center">Aksi</th>
                         </tr>
                     </thead>

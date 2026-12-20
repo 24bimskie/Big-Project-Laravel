@@ -11,11 +11,21 @@ use Illuminate\View\View;
 
 class ResepController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $reseps = Resep::with('tanaman')->latest()->get();
+        $search = $request->input('search');
 
-        return view('admin.resep.index', compact('reseps'));
+        $reseps = Resep::with('tanaman')
+            ->when($search, function ($query, $search) {
+                $query->where('nama_resep', 'like', "%{$search}%")
+                    ->orWhereHas('tanaman', function ($tanamanQuery) use ($search) {
+                        $tanamanQuery->where('nama_tanaman', 'like', "%{$search}%");
+                    });
+            })
+            ->latest()
+            ->get();
+
+        return view('admin.resep.index', compact('reseps', 'search'));
     }
 
     public function create(): View
