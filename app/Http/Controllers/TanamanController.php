@@ -10,11 +10,22 @@ use Illuminate\View\View;
 
 class TanamanController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $tanamans = Tanaman::withCount('reseps')->latest()->get();
+        $search = $request->input('search');
 
-        return view('admin.tanaman.index', compact('tanamans'));
+        $tanamans = Tanaman::withCount('reseps')
+            ->when($search, function ($query, $search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('nama_tanaman', 'like', '%' . $search . '%')
+                        ->orWhere('nama_ilmiah', 'like', '%' . $search . '%')
+                        ->orWhere('kategori', 'like', '%' . $search . '%');
+                });
+            })
+            ->latest()
+            ->get();
+
+        return view('admin.tanaman.index', compact('tanamans', 'search'));
     }
 
     public function create(): View
@@ -35,7 +46,8 @@ class TanamanController extends Controller
         ]);
 
         if ($request->hasFile('foto')) {
-            $validated['foto'] = $request->file('foto')->store('tanaman', 'public');
+            $validated['foto'] = $request->file('foto')
+                ->store('tanaman', 'public');
         }
 
         Tanaman::create($validated);
@@ -73,7 +85,9 @@ class TanamanController extends Controller
             if ($tanaman->foto && Storage::disk('public')->exists($tanaman->foto)) {
                 Storage::disk('public')->delete($tanaman->foto);
             }
-            $validated['foto'] = $request->file('foto')->store('tanaman', 'public');
+
+            $validated['foto'] = $request->file('foto')
+                ->store('tanaman', 'public');
         }
 
         $tanaman->update($validated);

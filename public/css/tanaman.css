@@ -1,0 +1,679 @@
+.tanaman-page {
+    --bg-cream: #FAF8F3;
+    --bg-cream-alt: #EFE9DC;
+    --bg-sage-soft: #E9F2EC;
+    --surface-white: #FFFFFF;
+    --forest-dark: #1E4631;
+    --forest-deep: #153323;
+    --forest-hover: #295E42;
+    --sage-accent: #7DA68E;
+    --sage-light: #9FC0AC;
+    --text-main: #1A2E23;
+    --text-muted: #5C6F64;
+    --border-soft: #E3DDD0;
+    --emerald-bg: #DCFCE7;
+    --emerald-text: #15803D;
+    --amber-bg: #FEF3C7;
+    --amber-text: #B45309;
+    --danger-bg: #FEE2E2;
+    --danger-text: #B91C1C;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 26px;
+    --shadow-soft: 0 4px 20px rgba(21, 51, 35, 0.05);
+    --shadow-card: 0 10px 28px rgba(21, 51, 35, 0.07);
+
+    color: var(--text-main);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+}
+
+.tanaman-page *,
+.tanaman-page *::before,
+.tanaman-page *::after {
+    box-sizing: border-box;
+}
+
+.tanaman-page h1,
+.tanaman-page h2,
+.tanaman-page h3,
+.tanaman-page .font-serif-title {
+    font-family: 'Lora', Georgia, serif;
+}
+
+.tanaman-page a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.tanaman-page img {
+    display: block;
+    max-width: 100%;
+}
+
+.tanaman-page .container-app {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.tanaman-page .hidden { display: none !important; }
+.tanaman-page .w-full { width: 100%; }
+.tanaman-page .text-center { text-align: center; }
+.tanaman-page .text-muted { color: var(--text-muted); }
+.tanaman-page .text-forest { color: var(--forest-dark); }
+.tanaman-page .text-sm { font-size: 0.85rem; }
+.tanaman-page .font-medium { font-weight: 500; }
+.tanaman-page .font-bold { font-weight: 700; }
+.tanaman-page .mb-2 { margin-bottom: 8px; }
+.tanaman-page .mb-3 { margin-bottom: 12px; }
+.tanaman-page .mb-4 { margin-bottom: 16px; }
+.tanaman-page .mb-6 { margin-bottom: 24px; }
+.tanaman-page .mt-4 { margin-top: 16px; }
+.tanaman-page .mt-6 { margin-top: 24px; }
+
+.tanaman-page .page-intro-header {
+    max-width: 720px;
+    margin-bottom: 32px;
+}
+
+.tanaman-page .section-eyebrow {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--forest-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.tanaman-page .page-main-title {
+    margin-bottom: 10px;
+    color: var(--forest-dark);
+    font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+    line-height: 1.2;
+}
+
+.tanaman-page .section-desc {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+}
+
+.tanaman-page .section-cream {
+    padding: 64px 0;
+    background: var(--bg-cream);
+}
+
+.tanaman-page .grid-3-col {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* Tombol dan label yang digunakan pada katalog tanaman */
+.tanaman-page .btn-forest-solid,
+.tanaman-page .btn-outline-forest,
+.tanaman-page .btn-outline-cream,
+.tanaman-page .btn-forest-sm,
+.tanaman-page .btn-outline-sm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.tanaman-page .btn-forest-solid {
+    padding: 11px 20px;
+    background: var(--forest-dark);
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+.tanaman-page .btn-forest-solid:hover,
+.tanaman-page .btn-forest-sm:hover {
+    background: var(--forest-hover);
+}
+
+.tanaman-page .btn-outline-forest {
+    padding: 9px 16px;
+    border-color: var(--forest-dark);
+    background: transparent;
+    color: var(--forest-dark);
+    font-size: 0.88rem;
+}
+
+.tanaman-page .btn-outline-forest:hover {
+    background: var(--forest-dark);
+    color: #fff;
+}
+
+.tanaman-page .btn-outline-cream {
+    padding: 10px 16px;
+    border-color: var(--border-soft);
+    background: var(--surface-white);
+    color: var(--text-main);
+    font-size: 0.88rem;
+}
+
+.tanaman-page .btn-forest-sm {
+    padding: 7px 14px;
+    border-radius: 9px;
+    background: var(--forest-dark);
+    color: #fff;
+    font-size: 0.82rem;
+}
+
+.tanaman-page .btn-outline-sm {
+    padding: 6px 12px;
+    border-color: var(--border-soft);
+    border-radius: 9px;
+    background: var(--surface-white);
+    color: var(--forest-dark);
+    font-size: 0.82rem;
+}
+
+.tanaman-page .badge-sage {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--bg-sage-soft);
+    color: var(--forest-dark);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+/* Pencarian dan filter katalog */
+.tanaman-page .filter-bar-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    padding: 14px;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    background: var(--surface-white);
+    box-shadow: var(--shadow-soft);
+}
+
+.tanaman-page .filter-input-group {
+    position: relative;
+    display: flex;
+    flex: 1 1 260px;
+    align-items: center;
+}
+
+.tanaman-page .filter-input-group i {
+    position: absolute;
+    left: 14px;
+    width: 18px;
+    height: 18px;
+    color: var(--text-muted);
+}
+
+.tanaman-page .filter-input-group input {
+    width: 100%;
+    padding: 10px 14px 10px 40px;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    background: var(--bg-cream);
+    color: var(--text-main);
+    font-size: 0.9rem;
+}
+
+.tanaman-page .filter-select,
+.tanaman-page .filter-select-sm {
+    padding: 10px 14px;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    background: var(--bg-cream);
+    color: var(--text-main);
+    font-size: 0.88rem;
+}
+
+/* Kartu tanaman */
+.tanaman-page .catalog-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    background: var(--surface-white);
+    box-shadow: var(--shadow-soft);
+}
+
+.tanaman-page .catalog-card-img {
+    position: relative;
+    height: 205px;
+    overflow: hidden;
+}
+
+.tanaman-page .catalog-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tanaman-page .catalog-badge-dark,
+.tanaman-page .catalog-badge-cream {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.tanaman-page .catalog-badge-dark {
+    background: rgba(21, 51, 35, 0.88);
+    color: #fff;
+}
+
+.tanaman-page .catalog-badge-cream {
+    background: rgba(250, 248, 243, 0.94);
+    color: var(--forest-dark);
+}
+
+.tanaman-page .catalog-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.tanaman-page .catalog-card-title {
+    color: var(--forest-dark);
+    font-size: 1.15rem;
+}
+
+.tanaman-page .catalog-card-latin {
+    margin-bottom: 10px;
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    font-style: italic;
+}
+
+.tanaman-page .catalog-card-desc {
+    margin-bottom: 12px;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+}
+
+.tanaman-page .catalog-card-benefit {
+    margin-top: 2px;
+    color: var(--forest-dark);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.tanaman-page .catalog-card-pre {
+    margin-top: 4px;
+    color: var(--text-main);
+    font-size: 0.84rem;
+    white-space: pre-line;
+}
+
+.tanaman-page .highlight-box-sage,
+.tanaman-page .highlight-box-amber {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+}
+
+.tanaman-page .highlight-box-sage {
+    border: 1px solid #C8DFD0;
+    background: var(--bg-sage-soft);
+}
+
+.tanaman-page .highlight-box-amber {
+    border: 1px solid #FDE68A;
+    background: #FFFBEB;
+}
+
+.tanaman-page .amber-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--amber-text);
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.tanaman-page .amber-text {
+    margin-top: 3px;
+    color: #92400E;
+    font-size: 0.83rem;
+    white-space: pre-line;
+}
+
+/* Pesan ketika data tanaman kosong */
+.tanaman-page .empty-state-card {
+    padding: 40px 20px;
+    border: 1px dashed var(--border-soft);
+    border-radius: var(--radius-lg);
+    background: var(--surface-white);
+    text-align: center;
+}
+
+.tanaman-page .empty-state-title {
+    margin-bottom: 4px;
+    color: var(--forest-dark);
+    font-weight: 700;
+}
+
+.tanaman-page .empty-state-sub {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+}
+
+/* Tampilan tablet dan ponsel */
+@media (max-width: 992px) {
+    .tanaman-page .grid-3-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .tanaman-page .grid-3-col {
+        grid-template-columns: 1fr;
+    }
+
+    .tanaman-page .section-cream {
+        padding: 42px 0;
+    }
+
+    .tanaman-page .filter-bar-card {
+        align-items: stretch;
+    }
+
+    .tanaman-page .filter-input-group,
+    .tanaman-page .filter-select {
+        width: 100%;
+        flex-basis: 100%;
+    }
+}
+
+
+/* =========================================
+   HALAMAN ADMIN: KELOLA TANAMAN HERBAL
+   Semua selector dibatasi dalam .tanaman-page
+========================================= */
+
+.tanaman-page .panel-card {
+    overflow: hidden;
+    background: var(--surface-white);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+}
+
+.tanaman-page .no-pad {
+    padding: 0;
+}
+
+.tanaman-page .panel-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px;
+}
+
+.tanaman-page .panel-card-title {
+    margin: 0 0 6px;
+    color: var(--forest-dark);
+    font-family: 'Lora', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.tanaman-page .panel-card-sub {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+}
+
+.tanaman-page .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tanaman-page .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tanaman-page .data-table th {
+    padding: 14px 16px;
+    background: var(--bg-sage-soft);
+    color: var(--forest-dark);
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.tanaman-page .data-table td {
+    padding: 15px 16px;
+    border-top: 1px solid var(--border-soft);
+    color: var(--text-main);
+    font-size: 0.88rem;
+    vertical-align: middle;
+}
+
+.tanaman-page .data-table tbody tr:hover {
+    background: #FAFCFA;
+}
+
+.tanaman-page .table-thumb {
+    width: 64px;
+    height: 64px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.tanaman-page .cell-wide {
+    min-width: 190px;
+    max-width: 280px;
+}
+
+.tanaman-page .cell-clamp-2 {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.tanaman-page .pill-neutral {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #F1F3F1;
+    color: #526157;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tanaman-page .action-btn-group {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.tanaman-page .text-right {
+    text-align: right;
+}
+
+.tanaman-page .whitespace-nowrap {
+    white-space: nowrap;
+}
+
+.tanaman-page .inline-form {
+    display: inline;
+    margin: 0;
+}
+
+.tanaman-page .btn-danger-sm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid #FECACA;
+    border-radius: 9px;
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.tanaman-page .btn-danger-sm:hover {
+    background: #FECACA;
+}
+
+.tanaman-page .py-8 {
+    padding-top: 32px;
+    padding-bottom: 32px;
+}
+
+.tanaman-page .btn-outline-sm:hover {
+    border-color: var(--forest-dark);
+    background: var(--bg-sage-soft);
+}
+
+.tanaman-page .btn-forest-solid:focus-visible,
+.tanaman-page .btn-outline-sm:focus-visible,
+.tanaman-page .btn-danger-sm:focus-visible {
+    outline: 3px solid var(--sage-light);
+    outline-offset: 2px;
+}
+
+@media (max-width: 992px) {
+    .tanaman-page .data-table {
+        min-width: 850px;
+    }
+}
+
+@media (max-width: 768px) {
+    .tanaman-page .panel-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .tanaman-page .panel-card-header .btn-forest-solid {
+        width: 100%;
+    }
+
+    .tanaman-page .action-btn-group {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .tanaman-page .data-table {
+        min-width: 850px;
+    }
+}
+
+/* ======================================
+   SEARCH BAR TANAMAN HERBAL
+====================================== */
+
+.tanaman-page .tanaman-search-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 24px;
+    border-top: 1px solid #eee9df;
+}
+
+.tanaman-page .tanaman-search-input {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 12px;
+    min-width: 0;
+    padding: 12px 16px;
+    border: 1px solid #dddccf;
+    border-radius: 12px;
+    background: #faf9f5;
+    color: #607267;
+}
+
+.tanaman-page .tanaman-search-input i {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.tanaman-page .tanaman-search-input input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #263d30;
+    font-size: 15px;
+}
+
+.tanaman-page .tanaman-search-input input::placeholder {
+    color: #858b85;
+}
+
+.tanaman-page .tanaman-search-input:focus-within {
+    border-color: #1e4631;
+    box-shadow: 0 0 0 3px rgba(30, 70, 49, 0.08);
+}
+
+.tanaman-page .tanaman-search-button {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 12px;
+    background: #1e4631;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.tanaman-page .tanaman-search-button:hover {
+    background: #153524;
+}
+
+.tanaman-page .tanaman-search-reset {
+    color: #1e4631;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.tanaman-page .tanaman-search-reset:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .tanaman-page .tanaman-search-form {
+        flex-wrap: wrap;
+        padding: 16px;
+    }
+
+    .tanaman-page .tanaman-search-input {
+        flex-basis: 100%;
+    }
+}
