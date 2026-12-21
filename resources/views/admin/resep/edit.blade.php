@@ -9,7 +9,7 @@
         <div class="panel-card-header-simple mb-6">
             <div>
                 <h2 class="panel-card-title">Edit Resep: {{ $resep->nama_resep }}</h2>
-                <p class="panel-card-sub">Perbarui informasi resep olahan herbal</p>
+                <p class="panel-card-sub">Perbarui informasi resep herbal</p>
             </div>
             <a href="{{ route('admin.resep.index') }}" class="btn-outline-cream">
                 <i data-lucide="arrow-left"></i>
@@ -32,8 +32,8 @@
 
                 <div class="form-group">
                     <label for="tanaman_id" class="form-label">Tanaman Herbal yang Digunakan</label>
-                    <select id="tanaman_id" name="tanaman_id" class="form-control @error('tanaman_id') is-invalid @enderror">
-                        <option value="">-- Pilih Tanaman Herbal (Opsional) --</option>
+                    <select id="tanaman_id" name="tanaman_id" class="form-control select-tanaman-herbal @error('tanaman_id') is-invalid @enderror">
+                        <option value="">-- Pilih Tanaman Herbal --</option>
                         @foreach ($tanamans as $tanaman)
                             <option value="{{ $tanaman->id }}" {{ (string) old('tanaman_id', $resep->tanaman_id) === (string) $tanaman->id ? 'selected' : '' }}>
                                 {{ $tanaman->nama_tanaman }} ({{ $tanaman->nama_ilmiah }})
@@ -64,7 +64,7 @@
 
             <div class="form-group">
                 <label for="cara_pembuatan" class="form-label">Cara Pembuatan <span class="req">*</span></label>
-                <textarea id="cara_pembuatan" name="cara_pembuatan" rows="4" class="form-control @error('cara_pembuatan') is-invalid @enderror" required>{{ old('cara_pembuatan', $resep->cara_pembuatan) }}</textarea>
+                <textarea id="cara_pembuatan" name="cara_pembuatan" rows="5" class="form-control @error('cara_pembuatan') is-invalid @enderror" required>{{ old('cara_pembuatan', $resep->cara_pembuatan) }}</textarea>
                 @error('cara_pembuatan')
                     <span class="form-error">{{ $message }}</span>
                 @enderror
