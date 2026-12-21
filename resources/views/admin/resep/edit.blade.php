@@ -9,7 +9,7 @@
         <div class="panel-card-header-simple mb-6">
             <div>
                 <h2 class="panel-card-title">Edit Resep: {{ $resep->nama_resep }}</h2>
-                <p class="panel-card-sub">Perbarui informasi resep herbal</p>
+                <p class="panel-card-sub">Perbarui informasi resep olahan herbal</p>
             </div>
             <a href="{{ route('admin.resep.index') }}" class="btn-outline-cream">
                 <i data-lucide="arrow-left"></i>
