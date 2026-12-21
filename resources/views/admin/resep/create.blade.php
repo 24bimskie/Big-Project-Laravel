@@ -63,7 +63,7 @@
 
             <div class="form-group">
                 <label for="cara_pembuatan" class="form-label">Cara Pembuatan <span class="req">*</span></label>
-                <textarea id="cara_pembuatan" name="cara_pembuatan" rows="4" class="form-control @error('cara_pembuatan') is-invalid @enderror" placeholder="Jelaskan langkah-langkah pembuatan secara berurutan..." required>{{ old('cara_pembuatan') }}</textarea>
+                <textarea id="cara_pembuatan" name="cara_pembuatan" rows="5" class="form-control @error('cara_pembuatan') is-invalid @enderror" placeholder="Jelaskan langkah-langkah pembuatan secara berurutan..." required>{{ old('cara_pembuatan') }}</textarea>
                 @error('cara_pembuatan')
                     <span class="form-error">{{ $message }}</span>
                 @enderror
