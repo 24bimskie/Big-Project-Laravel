@@ -465,3 +465,18 @@
     background-position: right 14px center;
     background-size: 16px;
 }
+
+/* Detail */
+.detail-resep-actions .btn-outline-sm,
+.detail-resep-actions .btn-outline-cream {
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.detail-resep-content {
+    line-height: 1.4;
+    margin-top: 10px;
+}
