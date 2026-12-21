@@ -386,11 +386,11 @@
                                         <p class="catalog-card-desc">{{ \Illuminate\Support\Str::limit($resep->deskripsi, 100) }}</p>
                                     @endif
                                     <div class="mt-2">
-                                        <span class="info-tile-label">Komposisi Bahan:</span>
+                                        <span class="info-tile-label">Bahan yang Digunakan:</span>
                                         <p class="catalog-card-pre">{{ \Illuminate\Support\Str::limit($resep->bahan, 120) }}</p>
                                     </div>
                                     <div class="highlight-box-amber mt-3">
-                                        <span class="amber-label"><i data-lucide="alert-circle"></i> Kegunaan &amp; Keamanan:</span>
+                                        <span class="amber-label"><i data-lucide="shield-alert"></i> Manfaat &amp; Keamanan</span>
                                         <p class="amber-text">{{ \Illuminate\Support\Str::limit($resep->manfaat_keamanan, 110) }}</p>
                                     </div>
                                 </div>
@@ -571,18 +571,18 @@
             <p class="catalog-card-desc" id="vrmDeskripsi"></p>
 
             <div class="highlight-box-sage mt-3">
-                <span class="info-tile-label">Daftar Bahan yang Digunakan</span>
-                <p class="catalog-card-pre" id="vrmBahan"></p>
+                <span class="info-tile-label">Bahan yang Digunakan</span>
+                <p class="catalog-card-pre detail-resep-pelanggan" id="vrmBahan"></p>
             </div>
 
             <div class="modal-section mt-3">
                 <span class="info-tile-label">Langkah-Langkah Pembuatan</span>
-                <p class="catalog-card-pre" id="vrmLangkah"></p>
+                <p class="catalog-card-pre detail-resep-pelanggan" id="vrmLangkah"></p>
             </div>
 
             <div class="highlight-box-amber mt-3">
-                <span class="amber-label"><i data-lucide="shield-alert"></i> Kegunaan Tradisional &amp; Keamanan Penggunaan</span>
-                <p class="amber-text" id="vrmKeamanan"></p>
+                <span class="amber-label"><i data-lucide="shield-alert"></i> Manfaat &amp; Keamanan</span>
+                <p class="amber-text detail-resep-pelanggan-manfaat" id="vrmKeamanan"></p>
             </div>
         </div>
     </div>

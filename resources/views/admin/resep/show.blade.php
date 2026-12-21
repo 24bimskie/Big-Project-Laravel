@@ -38,12 +38,12 @@
                 @endif
 
                 <div class="highlight-box-sage">
-                    <span class="info-tile-label">Daftar Bahan</span>
+                    <span class="info-tile-label">Bahan yang Digunakan</span>
                     <p class="catalog-card-pre detail-resep-content">{!! nl2br(e($resep->bahan)) !!}</p>
                 </div>
 
                 <div>
-                    <span class="info-tile-label">Cara Pembuatan</span>
+                    <span class="info-tile-label">Langkah-Langkah Pembuatan</span>
                     <p class="catalog-card-pre detail-resep-content">{!! nl2br(e($resep->cara_pembuatan)) !!}</p>
                 </div>
 

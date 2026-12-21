@@ -1587,7 +1587,13 @@ textarea.form-control {
     width: 100%;
     max-height: 90vh;
     overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     box-shadow: var(--shadow-card);
+}
+
+.modal-dialog::-webkit-scrollbar {
+    display: none;
 }
 
 .modal-hero {

@@ -477,6 +477,20 @@
 }
 
 .detail-resep-content {
-    line-height: 1.4;
+    line-height: 1.2;
     margin-top: 10px;
+}
+
+.detail-resep-pelanggan {
+    line-height: 2;
+}
+
+.detail-resep-pelanggan-manfaat span {
+    display: block;
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.detail-resep-pelanggan-manfaat span:last-child {
+    margin-bottom: 0;
 }

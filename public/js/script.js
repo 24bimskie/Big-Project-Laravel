@@ -68,7 +68,13 @@ function openVisitorResepModal(button) {
     document.getElementById('vrmDeskripsi').textContent = button.dataset.deskripsi || '';
     document.getElementById('vrmBahan').textContent = button.dataset.bahan || '';
     document.getElementById('vrmLangkah').textContent = button.dataset.langkah || '';
-    document.getElementById('vrmKeamanan').textContent = button.dataset.keamanan || '';
+
+    const keamanan = button.dataset.keamanan || '';
+    document.getElementById('vrmKeamanan').innerHTML = keamanan
+        .split(/\r?\n/)
+        .filter(paragraf => paragraf.trim() !== '')
+        .map(paragraf => `<span>${paragraf}</span>`)
+        .join('');
 
     modal.classList.remove('hidden');
 }
