@@ -1696,6 +1696,18 @@ textarea.form-control {
 .modal-section {
     margin-top: 10px;
 }
+/*foto tanaman*/
+#visitorTanamanModal .modal-hero {
+    height: 300px;
+    overflow: hidden;
+}
+
+#visitorTanamanModal .modal-hero img#vtmFoto {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
 
 /* Footer */
 .site-footer {
