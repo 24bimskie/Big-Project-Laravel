@@ -6,12 +6,22 @@ use App\Models\ProfilDesa;
 use App\Models\Resep;
 use App\Models\Tanaman;
 use App\Models\TransaksiDana;
+use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        User::updateOrCreate(
+            ['email' => 'supri@gmail.com'],
+            [
+                'name' => 'Supri',
+                'password' => Hash::make('supri123'),
+            ]
+        );
+
         if (ProfilDesa::count() === 0) {
             ProfilDesa::create([
                 'nama_desa' => 'Desa Wisata Edukasi Herbal Kaliurang Asri',
