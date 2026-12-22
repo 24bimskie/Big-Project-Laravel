@@ -50,6 +50,7 @@ Route::get('/', function () {
     ]);
 })->name('home');
 
+// Halaman profil hanya menampilkan satu profil utama, dengan profil terbaru sebagai fallback.
 Route::get('/profil-desa', function () {
     $profilUtama = ProfilDesa::where('is_utama', true)->first()
         ?? ProfilDesa::latest()->first();

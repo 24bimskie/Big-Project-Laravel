@@ -30,6 +30,7 @@
     </div>
 @endif
 
+{{-- Form ini dipakai untuk menambah foto baru maupun mengubah foto terpilih. --}}
 <section class="ad-card" id="formGaleri">
     <div class="ad-card-head">
         <h3>{{ $editing ? 'Ubah Foto Galeri' : 'Tambah Foto Galeri' }}</h3>
@@ -84,6 +85,7 @@
     </form>
 </section>
 
+{{-- Daftar galeri menyediakan aksi edit dan hapus untuk setiap foto. --}}
 <section class="ad-card ad-card-table">
     <div class="ad-card-head">
         <h3>Daftar Galeri ({{ $galeris->count() }}/8)</h3>
