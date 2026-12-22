@@ -27,7 +27,7 @@
             <div class="footer-col">
                 <h4 class="footer-heading">Kontak &amp; Sekretariat Desa</h4>
                 <ul class="footer-list">
-                    <li><i data-lucide="map-pin"></i> {{ $profilUtama->alamat ?? 'Jl. Raya Wisata Herbal Km. 12, Desa Edukasi Asri' }}</li>
+                    <li><i data-lucide="map-pin"></i> {{ $profilUtama->alamat ?? 'Desa Andongrejo, Kec. Tempurejo, Kab. Jember, Jawa Timur' }}</li>
                     <li><i data-lucide="phone"></i> {{ $profilUtama->nomor_telepon ?? '+62 812-3456-7890' }}</li>
                     <li><i data-lucide="mail"></i> {{ $profilUtama->email ?? 'sekretariat@desawisataherbal.id' }}</li>
                 </ul>

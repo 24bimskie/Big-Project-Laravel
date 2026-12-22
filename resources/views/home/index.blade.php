@@ -8,7 +8,7 @@
     <!-- HERO SECTION -->
     <section class="hero-section">
         <div class="hero-bg">
-            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=80" alt="Perkebunan Tanaman Herbal Desa Wisata">
+            <img src="{{ asset('images/default/HeroBg.jpeg') }}" alt="Kebun Edukasi Tanaman Obat Desa Wisata Andongrejo">
             <div class="hero-overlay"></div>
         </div>
 
@@ -18,14 +18,14 @@
                     <i data-lucide="leaf"></i>
                     Agrowisata &amp; Konservasi Biofarmaka
                 </span>
-                <h1 class="hero-title">Jelajahi Desa Wisata Edukasi Tanaman Herbal</h1>
+                <h1 class="hero-title">Jelajahi Desa Wisata Andongrejo</h1>
                 <p class="hero-subtitle">
-                    Temukan kekayaan ratusan spesies tanaman obat nusantara, pelajari teknik budidaya organik serta pengolahan jamu tradisional langsung dari petani dan peramu lokal.
+                    Wisata edukasi tanaman herbal, pelestarian tanaman obat, dan pengembangan jamu tradisional berbasis potensi lokal.
                 </p>
                 <div class="hero-actions">
                     <a href="{{ route('pengunjung.tanaman') }}" class="btn-sage-solid">
                         <i data-lucide="search"></i>
-                        <span>Jelajahi Tanaman Herbal</span>
+                        <span>Jelajahi Tanaman Obat</span>
                     </a>
                     <a href="{{ route('pengunjung.profil') }}" class="btn-glass-light">
                         <span>Kenali Desa Kami</span>
@@ -73,7 +73,7 @@
             @if ($profils->isEmpty())
                 <div class="empty-state-card">
                     <p class="empty-state-title">Belum ada data profil desa</p>
-                    <p class="empty-state-sub">Silakan tambahkan informasi profil desa melalui Panel Admin.</p>
+                    <p class="empty-state-sub">Informasi profil dan sejarah akan ditampilkan di sini setelah tersedia.</p>
                 </div>
             @else
                 <div class="grid-2-col">
@@ -123,7 +123,7 @@
                             <i data-lucide="map-pin"></i>
                             <div>
                                 <span class="info-tile-label">Alamat Lengkap</span>
-                                <p class="info-tile-value">{{ $utama->alamat ?? 'Jl. Raya Wisata Herbal Km. 12, Desa Edukasi Asri' }}</p>
+                                <p class="info-tile-value">{{ $utama->alamat ?? 'Desa Andongrejo, Kec. Tempurejo, Kab. Jember, Jawa Timur' }}</p>
                                 @if ($utama && $utama->maps_url)
                                     <a href="{{ $utama->maps_url }}" target="_blank" rel="noopener" class="link-arrow-forest">
                                         <span>Buka di Google Maps</span>
@@ -152,10 +152,10 @@
                 </div>
 
                 <div class="location-visual-col">
-                    <div class="location-banner-card" style="background-image: linear-gradient(to top, rgba(15,36,25,0.88), rgba(22,51,36,0.35)), url('{{ $utama ? $utama->foto_url : 'https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1000&q=80' }}');">
+                    <div class="location-banner-card" style="background-image: linear-gradient(to top, rgba(15,36,25,0.88), rgba(22,51,36,0.35)), url('{{ $utama ? $utama->foto_url : asset('images/default/KebunHerbal.jpeg') }}');">
                         <span class="coord-pill">
                             <i data-lucide="navigation-2"></i>
-                            Desa Wisata Edukasi Tanaman Herbal
+                            Desa Wisata Andongrejo
                         </span>
                         <div>
                             <h3 class="location-banner-title">Rute Wisatawan &amp; Rombongan</h3>
@@ -172,7 +172,7 @@
         <div class="container-app">
             <div class="section-header-center">
                 <span class="section-eyebrow">Dokumentasi Kegiatan</span>
-                <h2 class="section-heading">Galeri Desa Wisata Herbal</h2>
+                <h2 class="section-heading">Galeri Desa Wisata Andongrejo</h2>
                 <p class="section-desc">Suasana kebun biofarmaka, praktik panen rimpang, dan lokakarya pengolahan jamu tradisional bersama warga desa.</p>
             </div>
 

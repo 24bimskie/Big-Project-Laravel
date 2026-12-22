@@ -43,6 +43,6 @@ class ProfilDesa extends Model
         }
 
         // Gunakan gambar pengganti jika foto profil belum tersedia.
-        return 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80';
+        return asset('images/default/KebunHerbal.jpeg');
     }
 }
