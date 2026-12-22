@@ -465,3 +465,32 @@
     background-position: right 14px center;
     background-size: 16px;
 }
+
+/* Detail */
+.detail-resep-actions .btn-outline-sm,
+.detail-resep-actions .btn-outline-cream {
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.detail-resep-content {
+    line-height: 1.2;
+    margin-top: 10px;
+}
+
+.detail-resep-pelanggan {
+    line-height: 2;
+}
+
+.detail-resep-pelanggan-manfaat span {
+    display: block;
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.detail-resep-pelanggan-manfaat span:last-child {
+    margin-bottom: 0;
+}

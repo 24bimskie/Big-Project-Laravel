@@ -5,12 +5,18 @@ use App\Http\Controllers\ProfilDesaController;
 use App\Http\Controllers\ResepController;
 use App\Http\Controllers\TanamanController;
 use App\Http\Controllers\TransaksiDanaController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\GaleriController;
 use App\Models\ProfilDesa;
 use App\Models\Resep;
 use App\Models\Tanaman;
 use App\Models\TransaksiDana;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
 /*
 |--------------------------------------------------------------------------
@@ -19,9 +25,8 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    $profil = ProfilDesa::where('is_utama', true)->first()
-        ?? ProfilDesa::latest()->first();
-
+    $profil = ProfilDesa::where('is_utama', true)->first() ?? ProfilDesa::latest()->first();
+    $profilsUtama = $profil ? collect([$profil]) : collect();
     $totalTanaman = Tanaman::count();
     $totalResep = Resep::count();
 
@@ -54,20 +59,22 @@ Route::get('/', function () {
     }
 
     return view('home.index', [
-        'activeTab' => 'home',
-        'profil' => $profil,
-        'profils' => ProfilDesa::orderByDesc('is_utama')->latest()->get(),
-        'tanamans' => Tanaman::latest()->take(6)->get(),
-        'reseps' => Resep::with('tanaman')->latest()->take(3)->get(),
+        'activeTab'    => 'home',
+        'profil'       => $profil,
+        'profils'      => $profilsUtama,
+        'tanamans'     => Tanaman::latest()->take(6)->get(),
+        'reseps'       => Resep::with('tanaman')->latest()->take(3)->get(),
         'totalTanaman' => $totalTanaman,
         'totalResep' => $totalResep,
         'danaRingkas' => $danaRingkas,
     ]);
 })->name('home');
 
-
+// Halaman profil hanya menampilkan satu profil utama, dengan profil terbaru sebagai fallback.
 Route::get('/profil-desa', function () {
-    $profils = ProfilDesa::orderByDesc('is_utama')->latest()->get();
+    $profilUtama = ProfilDesa::where('is_utama', true)->first()
+        ?? ProfilDesa::latest()->first();
+    $profils = $profilUtama ? collect([$profilUtama]) : collect();
 
     return view('home.index', [
         'activeTab' => 'profil',
@@ -267,15 +274,11 @@ Route::get('/dana-desa', function (Request $request) {
 | Halaman Admin & Resource CRUD
 |--------------------------------------------------------------------------
 */
-
-Route::prefix('admin')->name('admin.')->group(function () {
-
-    Route::get(
-        '/dashboard',
-        [TransaksiDanaController::class, 'dashboard']
-    )->name('dashboard');
+Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
+    Route::get('/dashboard', [TransaksiDanaController::class, 'dashboard'])->name('dashboard');
 
     Route::resource('profil', ProfilDesaController::class);
+    Route::resource('galeri', GaleriController::class)->except(['create', 'show', 'edit']);
     Route::resource('tanaman', TanamanController::class);
     Route::resource('resep', ResepController::class);
     Route::resource('dana', TransaksiDanaController::class);

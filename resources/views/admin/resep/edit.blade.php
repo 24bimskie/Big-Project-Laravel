@@ -32,8 +32,8 @@
 
                 <div class="form-group">
                     <label for="tanaman_id" class="form-label">Tanaman Herbal yang Digunakan</label>
-                    <select id="tanaman_id" name="tanaman_id" class="form-control @error('tanaman_id') is-invalid @enderror">
-                        <option value="">-- Pilih Tanaman Herbal (Opsional) --</option>
+                    <select id="tanaman_id" name="tanaman_id" class="form-control select-tanaman-herbal @error('tanaman_id') is-invalid @enderror">
+                        <option value="">-- Pilih Tanaman Herbal --</option>
                         @foreach ($tanamans as $tanaman)
                             <option value="{{ $tanaman->id }}" {{ (string) old('tanaman_id', $resep->tanaman_id) === (string) $tanaman->id ? 'selected' : '' }}>
                                 {{ $tanaman->nama_tanaman }} ({{ $tanaman->nama_ilmiah }})
@@ -48,31 +48,31 @@
 
             <div class="form-group">
                 <label for="deskripsi" class="form-label">Deskripsi Resep</label>
-                <textarea id="deskripsi" name="deskripsi" rows="2" class="form-control @error('deskripsi') is-invalid @enderror">{{ old('deskripsi', $resep->deskripsi) }}</textarea>
+                <textarea id="deskripsi" name="deskripsi" rows="3" class="form-control @error('deskripsi') is-invalid @enderror">{{ old('deskripsi', $resep->deskripsi) }}</textarea>
                 @error('deskripsi')
                     <span class="form-error">{{ $message }}</span>
                 @enderror
             </div>
 
             <div class="form-group">
-                <label for="bahan" class="form-label">Daftar Bahan <span class="req">*</span></label>
-                <textarea id="bahan" name="bahan" rows="4" class="form-control @error('bahan') is-invalid @enderror" required>{{ old('bahan', $resep->bahan) }}</textarea>
+                <label for="bahan" class="form-label">Bahan yang Digunakan <span class="req">*</span></label>
+                <textarea id="bahan" name="bahan" rows="5" class="form-control @error('bahan') is-invalid @enderror" required>{{ old('bahan', $resep->bahan) }}</textarea>
                 @error('bahan')
                     <span class="form-error">{{ $message }}</span>
                 @enderror
             </div>
 
             <div class="form-group">
-                <label for="cara_pembuatan" class="form-label">Cara Pembuatan <span class="req">*</span></label>
-                <textarea id="cara_pembuatan" name="cara_pembuatan" rows="4" class="form-control @error('cara_pembuatan') is-invalid @enderror" required>{{ old('cara_pembuatan', $resep->cara_pembuatan) }}</textarea>
+                <label for="cara_pembuatan" class="form-label">Langkah-Langkah Pembuatan <span class="req">*</span></label>
+                <textarea id="cara_pembuatan" name="cara_pembuatan" rows="7" class="form-control @error('cara_pembuatan') is-invalid @enderror" required>{{ old('cara_pembuatan', $resep->cara_pembuatan) }}</textarea>
                 @error('cara_pembuatan')
                     <span class="form-error">{{ $message }}</span>
                 @enderror
             </div>
 
             <div class="form-group">
-                <label for="manfaat_keamanan" class="form-label">Informasi Manfaat atau Penggunaan Tradisional &amp; Keamanan <span class="req">*</span></label>
-                <textarea id="manfaat_keamanan" name="manfaat_keamanan" rows="3" class="form-control @error('manfaat_keamanan') is-invalid @enderror" required>{{ old('manfaat_keamanan', $resep->manfaat_keamanan) }}</textarea>
+                <label for="manfaat_keamanan" class="form-label">Informasi Manfaat &amp; Keamanan <span class="req">*</span></label>
+                <textarea id="manfaat_keamanan" name="manfaat_keamanan" rows="7" class="form-control @error('manfaat_keamanan') is-invalid @enderror" required>{{ old('manfaat_keamanan', $resep->manfaat_keamanan) }}</textarea>
                 @error('manfaat_keamanan')
                     <span class="form-error">{{ $message }}</span>
                 @enderror

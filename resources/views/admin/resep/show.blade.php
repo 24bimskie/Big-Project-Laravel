@@ -13,7 +13,7 @@
                 </span>
                 <h2 class="panel-card-title mt-2">{{ $resep->nama_resep }}</h2>
             </div>
-            <div class="action-btn-group">
+            <div class="action-btn-group detail-resep-actions">
                 <a href="{{ route('admin.resep.edit', $resep) }}" class="btn-outline-sm">
                     <i data-lucide="pencil"></i>
                     <span>Edit</span>
@@ -38,17 +38,17 @@
                 @endif
 
                 <div class="highlight-box-sage">
-                    <span class="info-tile-label">Daftar Bahan</span>
-                    <p class="catalog-card-pre mt-1">{!! nl2br(e($resep->bahan)) !!}</p>
+                    <span class="info-tile-label">Bahan yang Digunakan</span>
+                    <p class="catalog-card-pre detail-resep-content">{!! nl2br(e($resep->bahan)) !!}</p>
                 </div>
 
                 <div>
-                    <span class="info-tile-label">Cara Pembuatan</span>
-                    <p class="catalog-card-pre mt-1">{!! nl2br(e($resep->cara_pembuatan)) !!}</p>
+                    <span class="info-tile-label">Langkah-Langkah Pembuatan</span>
+                    <p class="catalog-card-pre detail-resep-content">{!! nl2br(e($resep->cara_pembuatan)) !!}</p>
                 </div>
 
                 <div class="highlight-box-amber">
-                    <span class="amber-label"><i data-lucide="shield-alert"></i> Manfaat / Penggunaan Tradisional &amp; Keamanan</span>
+                    <span class="amber-label"><i data-lucide="shield-alert"></i> Manfaat &amp; Keamanan</span>
                     <p class="amber-text mt-1">{!! nl2br(e($resep->manfaat_keamanan)) !!}</p>
                 </div>
             </div>

@@ -177,34 +177,29 @@
             </div>
 
             <div class="gallery-grid">
-                <div class="gallery-card">
-                    <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=700&q=80" alt="Pembibitan Tanaman TOGA">
-                    <div class="gallery-caption">
-                        <h4>Pembibitan Tanaman TOGA</h4>
-                        <span>Kebun Pembibitan Blok A</span>
+                @forelse ($galeris as $galeri)
+                    <div class="gallery-card">
+                        <button type="button" class="gallery-image-button"
+                                onclick="openGalleryImage(this)"
+                                data-image="{{ $galeri->foto_url }}"
+                                data-title="{{ $galeri->judul }}"
+                                data-caption="{{ $galeri->keterangan }}"
+                                aria-label="Perbesar foto: {{ $galeri->judul }}">
+                            <img src="{{ $galeri->foto_url }}" alt="{{ $galeri->judul }}">
+                        </button>
+                        <div class="gallery-caption">
+                            <h4>{{ $galeri->judul }}</h4>
+                            @if ($galeri->keterangan)
+                                <span>{{ $galeri->keterangan }}</span>
+                            @endif
+                        </div>
                     </div>
-                </div>
-                <div class="gallery-card">
-                    <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80" alt="Edukasi Racik Wedang Herbal">
-                    <div class="gallery-caption">
-                        <h4>Edukasi Racik Wedang Herbal</h4>
-                        <span>Pendopo Kelompok Tani</span>
+                @empty
+                    <div class="empty-state-card gallery-empty-state">
+                        <p class="empty-state-title">Galeri desa sedang disiapkan</p>
+                        <p class="empty-state-sub">Foto suasana dan kegiatan desa akan ditampilkan di sini setelah tersedia.</p>
                     </div>
-                </div>
-                <div class="gallery-card">
-                    <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=700&q=80" alt="Panen Raya Rimpang">
-                    <div class="gallery-caption">
-                        <h4>Panen Raya Rimpang</h4>
-                        <span>Lahan Organik Desa</span>
-                    </div>
-                </div>
-                <div class="gallery-card">
-                    <img src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=700&q=80" alt="Sortasi Daun Herbal Segar">
-                    <div class="gallery-caption">
-                        <h4>Sortasi Daun Herbal Segar</h4>
-                        <span>Rumah Produksi Simplisia</span>
-                    </div>
-                </div>
+                @endforelse
             </div>
         </div>
     </section>
@@ -215,8 +210,8 @@
         <div class="container-app">
             <div class="page-intro-header">
                 <span class="section-eyebrow">Profil Wilayah &amp; Sejarah</span>
-                <h1 class="page-main-title">Profil Desa Wisata Edukasi Tanaman Herbal</h1>
-                <p class="section-desc">Mengenal sejarah berdirinya sentra konservasi tanaman biofarmaka, lokasi wilayah, estimasi jarak tempuh, dan fasilitas wisata edukasi.</p>
+                <h1 class="page-main-title">{{ $profilUtama?->nama_desa ?? 'Profil Desa Wisata' }}</h1>
+                <p class="section-desc">Kenali profil dan potensi desa wisata herbal, termasuk informasi wilayah, akses, fasilitas, dan jam kunjungan.</p>
             </div>
 
             @if ($profils->isEmpty())
@@ -226,14 +221,14 @@
                 </div>
             @else
                 <div class="stack-lg">
-                    @foreach ($profils as $index => $profil)
+                    @foreach ($profils as $profil)
                         <article class="profile-horizontal-card">
                             <div class="profile-horizontal-img">
                                 <img src="{{ $profil->foto_url }}" alt="{{ $profil->nama_desa }}">
                             </div>
                             <div class="profile-horizontal-body">
                                 <div>
-                                    <span class="badge-sage">Profil #{{ $index + 1 }}</span>
+                                    <span class="badge-sage">Profil Utama</span>
                                     <h2 class="card-editorial-title mt-2">{{ $profil->nama_desa }}</h2>
                                     <p class="card-editorial-text">{!! nl2br(e($profil->deskripsi_desa)) !!}</p>
 
@@ -251,6 +246,12 @@
                                         <div>
                                             <span class="info-tile-label">Alamat / Lokasi</span>
                                             <p class="info-tile-value">{{ $profil->alamat }}</p>
+                                            @if ($profil->maps_url)
+                                                <a href="{{ $profil->maps_url }}" target="_blank" rel="noopener noreferrer" class="link-arrow-forest">
+                                                    <span>Lihat peta dan rute</span>
+                                                    <i data-lucide="external-link"></i>
+                                                </a>
+                                            @endif
                                         </div>
                                     </div>
                                     <div class="info-tile">
@@ -261,11 +262,107 @@
                                         </div>
                                     </div>
                                 </div>
+
+                                @if ($profil->jam_operasional || $profil->luas_wilayah || $profil->jumlah_penduduk || $profil->nomor_telepon || $profil->email)
+                                    <div class="grid-2-col-tight">
+                                        @if ($profil->jam_operasional)
+                                            <div class="info-tile">
+                                                <i data-lucide="clock"></i>
+                                                <div>
+                                                    <span class="info-tile-label">Jam Operasional</span>
+                                                    <p class="info-tile-value">{{ $profil->jam_operasional }}</p>
+                                                </div>
+                                            </div>
+                                        @endif
+
+                                        @if ($profil->luas_wilayah)
+                                            <div class="info-tile">
+                                                <i data-lucide="map"></i>
+                                                <div>
+                                                    <span class="info-tile-label">Luas Wilayah</span>
+                                                    <p class="info-tile-value">{{ $profil->luas_wilayah }}</p>
+                                                </div>
+                                            </div>
+                                        @endif
+
+                                        @if ($profil->jumlah_penduduk !== null)
+                                            <div class="info-tile">
+                                                <i data-lucide="users"></i>
+                                                <div>
+                                                    <span class="info-tile-label">Jumlah Penduduk</span>
+                                                    <p class="info-tile-value">{{ number_format($profil->jumlah_penduduk, 0, ',', '.') }} jiwa</p>
+                                                </div>
+                                            </div>
+                                        @endif
+
+                                        @if ($profil->nomor_telepon || $profil->email)
+                                            <div class="info-tile">
+                                                <i data-lucide="contact"></i>
+                                                <div>
+                                                    <span class="info-tile-label">Kontak Pengelola</span>
+                                                    @if ($profil->nomor_telepon)
+                                                        <p class="info-tile-value">
+                                                            <a href="tel:{{ preg_replace('/[^0-9+]/', '', $profil->nomor_telepon) }}">{{ $profil->nomor_telepon }}</a>
+                                                        </p>
+                                                    @endif
+                                                    @if ($profil->email)
+                                                        <p class="info-tile-value">
+                                                            <a href="mailto:{{ $profil->email }}">{{ $profil->email }}</a>
+                                                        </p>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        @endif
+                                    </div>
+                                @endif
+
+                                @if ($profil->visi_misi)
+                                    <div class="highlight-box-sage">
+                                        <span class="info-tile-label">Visi &amp; Misi</span>
+                                        <p class="info-tile-value">{!! nl2br(e($profil->visi_misi)) !!}</p>
+                                    </div>
+                                @endif
                             </div>
                         </article>
                     @endforeach
                 </div>
             @endif
+        </div>
+    </section>
+
+    <section class="section-sage-tinted">
+        <div class="container-app">
+            <div class="section-header-center">
+                <span class="section-eyebrow">Dokumentasi Desa</span>
+                <h2 class="section-heading">Galeri Desa Wisata Herbal</h2>
+                <p class="section-desc">Suasana kebun biofarmaka, kegiatan edukasi, dan aktivitas pengelolaan tanaman herbal desa.</p>
+            </div>
+
+            <div class="gallery-grid">
+                @forelse ($galeris as $galeri)
+                    <div class="gallery-card">
+                        <button type="button" class="gallery-image-button"
+                                onclick="openGalleryImage(this)"
+                                data-image="{{ $galeri->foto_url }}"
+                                data-title="{{ $galeri->judul }}"
+                                data-caption="{{ $galeri->keterangan }}"
+                                aria-label="Perbesar foto: {{ $galeri->judul }}">
+                            <img src="{{ $galeri->foto_url }}" alt="{{ $galeri->judul }}">
+                        </button>
+                        <div class="gallery-caption">
+                            <h4>{{ $galeri->judul }}</h4>
+                            @if ($galeri->keterangan)
+                                <span>{{ $galeri->keterangan }}</span>
+                            @endif
+                        </div>
+                    </div>
+                @empty
+                    <div class="empty-state-card gallery-empty-state">
+                        <p class="empty-state-title">Galeri desa sedang disiapkan</p>
+                        <p class="empty-state-sub">Foto suasana dan kegiatan desa akan ditampilkan di sini setelah tersedia.</p>
+                    </div>
+                @endforelse
+            </div>
         </div>
     </section>
 
@@ -386,11 +483,11 @@
                                         <p class="catalog-card-desc">{{ \Illuminate\Support\Str::limit($resep->deskripsi, 100) }}</p>
                                     @endif
                                     <div class="mt-2">
-                                        <span class="info-tile-label">Komposisi Bahan:</span>
+                                        <span class="info-tile-label">Bahan yang Digunakan:</span>
                                         <p class="catalog-card-pre">{{ \Illuminate\Support\Str::limit($resep->bahan, 120) }}</p>
                                     </div>
                                     <div class="highlight-box-amber mt-3">
-                                        <span class="amber-label"><i data-lucide="alert-circle"></i> Kegunaan &amp; Keamanan:</span>
+                                        <span class="amber-label"><i data-lucide="shield-alert"></i> Manfaat &amp; Keamanan</span>
                                         <p class="amber-text">{{ \Illuminate\Support\Str::limit($resep->manfaat_keamanan, 110) }}</p>
                                     </div>
                                 </div>
@@ -619,19 +716,34 @@
             <p class="catalog-card-desc" id="vrmDeskripsi"></p>
 
             <div class="highlight-box-sage mt-3">
-                <span class="info-tile-label">Daftar Bahan yang Digunakan</span>
-                <p class="catalog-card-pre" id="vrmBahan"></p>
+                <span class="info-tile-label">Bahan yang Digunakan</span>
+                <p class="catalog-card-pre detail-resep-pelanggan" id="vrmBahan"></p>
             </div>
 
             <div class="modal-section mt-3">
                 <span class="info-tile-label">Langkah-Langkah Pembuatan</span>
-                <p class="catalog-card-pre" id="vrmLangkah"></p>
+                <p class="catalog-card-pre detail-resep-pelanggan" id="vrmLangkah"></p>
             </div>
 
             <div class="highlight-box-amber mt-3">
-                <span class="amber-label"><i data-lucide="shield-alert"></i> Kegunaan Tradisional &amp; Keamanan Penggunaan</span>
-                <p class="amber-text" id="vrmKeamanan"></p>
+                <span class="amber-label"><i data-lucide="shield-alert"></i> Manfaat &amp; Keamanan</span>
+                <p class="amber-text detail-resep-pelanggan-manfaat" id="vrmKeamanan"></p>
             </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-backdrop hidden" id="galleryImageModal" role="dialog" aria-modal="true" aria-labelledby="galleryLightboxTitle">
+    <div class="gallery-lightbox-dialog">
+        <div class="gallery-lightbox-image-wrap">
+            <img id="galleryLightboxImage" src="" alt="">
+            <button type="button" class="modal-close-btn" onclick="closeModal('galleryImageModal')" aria-label="Tutup foto">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <div class="gallery-lightbox-caption">
+            <h2 id="galleryLightboxTitle"></h2>
+            <p id="galleryLightboxDescription"></p>
         </div>
     </div>
 </div>
