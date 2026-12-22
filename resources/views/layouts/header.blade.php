@@ -5,7 +5,7 @@
                 Halaman Pengunjung
             </a>
             <a href="{{ route('admin.dashboard') }}" class="utility-pill {{ request()->is('admin*') ? 'is-active' : '' }}">
-                Panel Admin
+                Halaman Pengelola
             </a>
         </div>
     </div>
