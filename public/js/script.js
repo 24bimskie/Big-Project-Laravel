@@ -79,6 +79,22 @@ function openVisitorResepModal(button) {
     modal.classList.remove('hidden');
 }
 
+function openGalleryImage(button) {
+    const modal = document.getElementById('galleryImageModal');
+    const image = document.getElementById('galleryLightboxImage');
+    const title = document.getElementById('galleryLightboxTitle');
+    const description = document.getElementById('galleryLightboxDescription');
+
+    if (!modal || !image || !title || !description || !button) return;
+
+    image.src = button.dataset.image || '';
+    image.alt = button.dataset.title || '';
+    title.textContent = button.dataset.title || '';
+    description.textContent = button.dataset.caption || '';
+    description.hidden = !button.dataset.caption;
+    modal.classList.remove('hidden');
+}
+
 function previewImage(input, previewId) {
     const preview = document.getElementById(previewId);
     if (!preview || !input.files || !input.files[0]) return;

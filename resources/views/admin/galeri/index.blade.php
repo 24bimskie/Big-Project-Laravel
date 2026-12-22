@@ -111,7 +111,10 @@
                 </div>
             </article>
         @empty
-            <p>Belum ada foto galeri.</p>
+            <div class="empty-state-card gallery-empty-state">
+                <p class="empty-state-title">Galeri masih kosong</p>
+                <p class="empty-state-sub">Tambahkan foto pertama melalui formulir di atas. Format yang didukung JPG, PNG, atau WebP, maksimal 1 MB per foto.</p>
+            </div>
         @endforelse
     </div>
 </section>
