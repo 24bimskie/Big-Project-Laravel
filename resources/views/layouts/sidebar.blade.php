@@ -39,9 +39,12 @@
     </div>
 
     <div class="sidebar-footer">
-        <a href="{{ route('home') }}" class="sidebar-logout-btn">
-            <i data-lucide="log-out"></i>
-            <span>Keluar</span>
-        </a>
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="sidebar-logout-btn">
+                <i data-lucide="log-out"></i>
+                <span>Keluar</span>
+            </button>
+        </form>
     </div>
 </aside>

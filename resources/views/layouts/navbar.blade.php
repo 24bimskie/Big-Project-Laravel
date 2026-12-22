@@ -6,7 +6,7 @@
             </span>
             <span class="logo-text-group">
                 <span class="logo-title">andoherb</span>
-                <span class="logo-subtitle">Sistem Informasi Edukasi Tanaman Obat</span>
+                <span class="logo-subtitle">Sistem Informasi Desa Andongrejo</span>
             </span>
         </a>
 
@@ -22,15 +22,8 @@
             @auth
                 <a href="{{ route('admin.dashboard') }}" class="btn-outline-forest">
                     <i data-lucide="shield-check"></i>
-                    <span>Dashboard Admin</span>
+                    <span>Dashboard Pengelola</span>
                 </a>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="btn-outline-forest">
-                        <i data-lucide="log-out"></i>
-                        <span>Keluar</span>
-                    </button>
-                </form>
             @else
                 <a href="{{ route('login') }}" class="btn-outline-forest">
                     <i data-lucide="shield-check"></i>
