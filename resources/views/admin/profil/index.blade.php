@@ -197,7 +197,12 @@
                     <tr class="{{ $editing && $editing->id === $p->id ? 'is-editing' : '' }}">
                         <td>{{ $profils->firstItem() + $loop->index }}</td>
                         <td><img src="{{ $p->foto_url }}" alt="{{ $p->nama_desa }}" class="ad-thumb"></td>
-                        <td><div class="ad-ellipsis ad-w-name">{{ $p->nama_desa }}</div></td>
+                        <td>
+                            <div class="ad-ellipsis ad-w-name">{{ $p->nama_desa }}</div>
+                            @if ($p->is_utama)
+                                <span class="badge-sage" style="display:inline-block; margin-top:6px;">Profil Utama</span>
+                            @endif
+                        </td>
                         <td><div class="ad-ellipsis ad-w-desc">{{ $p->deskripsi_desa }}</div></td>
                         <td><div class="ad-ellipsis ad-w-loc">{{ $p->alamat }}</div></td>
                         <td><div class="ad-ellipsis ad-w-dist">{{ $p->jarak_tempuh ?: '-' }}</div></td>
@@ -212,7 +217,10 @@
                                       onsubmit="return confirm('Hapus data &quot;{{ addslashes($p->nama_desa) }}&quot;?');">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="ad-btn-sm ad-btn-delete">
+                                    <button type="submit"
+                                            class="ad-btn-sm ad-btn-delete"
+                                            @disabled($p->is_utama)
+                                            title="{{ $p->is_utama ? 'Profil utama tidak dapat dihapus' : 'Hapus data' }}">
                                         <i data-lucide="trash-2"></i> Hapus
                                     </button>
                                 </form>

@@ -19,6 +19,10 @@
                 <i data-lucide="map-pinned"></i>
                 <span>Kelola Profil Desa</span>
             </a>
+            <a href="{{ route('admin.galeri.index') }}" class="sidebar-link {{ request()->routeIs('admin.galeri.*') ? 'active' : '' }}">
+                <i data-lucide="images"></i>
+                <span>Kelola Galeri Desa</span>
+            </a>
             <a href="{{ route('admin.tanaman.index') }}" class="sidebar-link {{ request()->routeIs('admin.tanaman.*') ? 'active' : '' }}">
                 <i data-lucide="leaf"></i>
                 <span>Kelola Tanaman Herbal</span>

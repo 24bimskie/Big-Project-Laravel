@@ -177,34 +177,19 @@
             </div>
 
             <div class="gallery-grid">
-                <div class="gallery-card">
-                    <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=700&q=80" alt="Pembibitan Tanaman TOGA">
-                    <div class="gallery-caption">
-                        <h4>Pembibitan Tanaman TOGA</h4>
-                        <span>Kebun Pembibitan Blok A</span>
+                @forelse ($galeris as $galeri)
+                    <div class="gallery-card">
+                        <img src="{{ $galeri->foto_url }}" alt="{{ $galeri->judul }}">
+                        <div class="gallery-caption">
+                            <h4>{{ $galeri->judul }}</h4>
+                            @if ($galeri->keterangan)
+                                <span>{{ $galeri->keterangan }}</span>
+                            @endif
+                        </div>
                     </div>
-                </div>
-                <div class="gallery-card">
-                    <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80" alt="Edukasi Racik Wedang Herbal">
-                    <div class="gallery-caption">
-                        <h4>Edukasi Racik Wedang Herbal</h4>
-                        <span>Pendopo Kelompok Tani</span>
-                    </div>
-                </div>
-                <div class="gallery-card">
-                    <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=700&q=80" alt="Panen Raya Rimpang">
-                    <div class="gallery-caption">
-                        <h4>Panen Raya Rimpang</h4>
-                        <span>Lahan Organik Desa</span>
-                    </div>
-                </div>
-                <div class="gallery-card">
-                    <img src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=700&q=80" alt="Sortasi Daun Herbal Segar">
-                    <div class="gallery-caption">
-                        <h4>Sortasi Daun Herbal Segar</h4>
-                        <span>Rumah Produksi Simplisia</span>
-                    </div>
-                </div>
+                @empty
+                    <p class="section-desc">Belum ada foto galeri desa.</p>
+                @endforelse
             </div>
         </div>
     </section>
@@ -226,14 +211,14 @@
                 </div>
             @else
                 <div class="stack-lg">
-                    @foreach ($profils as $index => $profil)
+                    @foreach ($profils as $profil)
                         <article class="profile-horizontal-card">
                             <div class="profile-horizontal-img">
                                 <img src="{{ $profil->foto_url }}" alt="{{ $profil->nama_desa }}">
                             </div>
                             <div class="profile-horizontal-body">
                                 <div>
-                                    <span class="badge-sage">Profil #{{ $index + 1 }}</span>
+                                    <span class="badge-sage">Profil Utama</span>
                                     <h2 class="card-editorial-title mt-2">{{ $profil->nama_desa }}</h2>
                                     <p class="card-editorial-text">{!! nl2br(e($profil->deskripsi_desa)) !!}</p>
 
@@ -266,6 +251,32 @@
                     @endforeach
                 </div>
             @endif
+        </div>
+    </section>
+
+    <section class="section-sage-tinted">
+        <div class="container-app">
+            <div class="section-header-center">
+                <span class="section-eyebrow">Dokumentasi Desa</span>
+                <h2 class="section-heading">Galeri Desa Wisata Herbal</h2>
+                <p class="section-desc">Suasana kebun biofarmaka, kegiatan edukasi, dan aktivitas pengelolaan tanaman herbal desa.</p>
+            </div>
+
+            <div class="gallery-grid">
+                @forelse ($galeris as $galeri)
+                    <div class="gallery-card">
+                        <img src="{{ $galeri->foto_url }}" alt="{{ $galeri->judul }}">
+                        <div class="gallery-caption">
+                            <h4>{{ $galeri->judul }}</h4>
+                            @if ($galeri->keterangan)
+                                <span>{{ $galeri->keterangan }}</span>
+                            @endif
+                        </div>
+                    </div>
+                @empty
+                    <p class="section-desc">Belum ada foto galeri desa.</p>
+                @endforelse
+            </div>
         </div>
     </section>
 

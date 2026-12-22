@@ -19,10 +19,24 @@
         </nav>
 
         <div class="navbar-actions">
-            <a href="{{ route('admin.dashboard') }}" class="btn-outline-forest">
-                <i data-lucide="shield-check"></i>
-                <span>Dashboard Admin</span>
-            </a>
+            @auth
+                <a href="{{ route('admin.dashboard') }}" class="btn-outline-forest">
+                    <i data-lucide="shield-check"></i>
+                    <span>Dashboard Admin</span>
+                </a>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="btn-outline-forest">
+                        <i data-lucide="log-out"></i>
+                        <span>Keluar</span>
+                    </button>
+                </form>
+            @else
+                <a href="{{ route('login') }}" class="btn-outline-forest">
+                    <i data-lucide="shield-check"></i>
+                    <span>Login Pengelola</span>
+                </a>
+            @endauth
             <button type="button" class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Buka Menu">
                 <i data-lucide="menu"></i>
             </button>

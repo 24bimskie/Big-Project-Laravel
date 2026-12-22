@@ -33,7 +33,7 @@ class ProfilDesaController extends Controller
 
     public function create(): RedirectResponse
     {
-        return redirect()->to(route('admin.profil.index') . '#formProfil');
+        return redirect()->to(route('admin.profil.index').'#formProfil');
     }
 
     public function store(Request $request): RedirectResponse
@@ -60,8 +60,11 @@ class ProfilDesaController extends Controller
             $validated['foto'] = $request->file('foto')->store('profil-desa', 'public');
         }
 
-        if ($validated['is_utama']) {
+        $hasPrimary = ProfilDesa::where('is_utama', true)->exists();
+
+        if ($validated['is_utama'] || ! $hasPrimary) {
             ProfilDesa::query()->update(['is_utama' => false]);
+            $validated['is_utama'] = true;
         }
 
         ProfilDesa::create($validated);
@@ -73,12 +76,12 @@ class ProfilDesaController extends Controller
 
     public function show(ProfilDesa $profil): RedirectResponse
     {
-        return redirect()->to(route('admin.profil.index', ['edit' => $profil->id]) . '#formProfil');
+        return redirect()->to(route('admin.profil.index', ['edit' => $profil->id]).'#formProfil');
     }
 
     public function edit(ProfilDesa $profil): RedirectResponse
     {
-        return redirect()->to(route('admin.profil.index', ['edit' => $profil->id]) . '#formProfil');
+        return redirect()->to(route('admin.profil.index', ['edit' => $profil->id]).'#formProfil');
     }
 
     public function update(Request $request, ProfilDesa $profil): RedirectResponse
@@ -101,8 +104,10 @@ class ProfilDesaController extends Controller
         ]);
         $validated['is_utama'] = $request->boolean('is_utama');
 
-        if ($validated['is_utama']) {
-            ProfilDesa::query()->where('id', '!=', $profil->id)->update(['is_utama' => false]);
+        if ($profil->is_utama && ! $validated['is_utama']) {
+            return back()
+                ->withInput()
+                ->withErrors(['is_utama' => 'Profil utama tidak boleh dinonaktifkan. Jadikan profil lain sebagai profil utama terlebih dahulu.']);
         }
 
         if ($request->hasFile('foto')) {
@@ -110,6 +115,10 @@ class ProfilDesaController extends Controller
                 Storage::disk('public')->delete($profil->foto);
             }
             $validated['foto'] = $request->file('foto')->store('profil-desa', 'public');
+        }
+
+        if ($validated['is_utama']) {
+            ProfilDesa::query()->where('id', '!=', $profil->id)->update(['is_utama' => false]);
         }
 
         $profil->update($validated);
@@ -121,6 +130,12 @@ class ProfilDesaController extends Controller
 
     public function destroy(ProfilDesa $profil): RedirectResponse
     {
+        if ($profil->is_utama) {
+            return back()->withErrors([
+                'delete' => 'Profil utama tidak boleh dihapus. Jadikan profil lain sebagai profil utama terlebih dahulu.',
+            ]);
+        }
+
         if ($profil->foto && Storage::disk('public')->exists($profil->foto)) {
             Storage::disk('public')->delete($profil->foto);
         }

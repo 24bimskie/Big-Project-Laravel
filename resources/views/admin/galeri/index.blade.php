@@ -1,0 +1,118 @@
+@extends('layouts.app')
+
+@section('title', 'Kelola Galeri Desa')
+@section('page-title', 'Kelola Galeri Desa')
+@section('page-subtitle', 'Kelola dokumentasi dan foto kegiatan Desa Wisata Herbal')
+
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/andoherb-admin.css') }}">
+@endpush
+
+@section('content')
+<div class="ad-page-head">
+    <div>
+        <h2>Galeri Desa Wisata</h2>
+        <p>Maksimal 8 foto, ukuran maksimal 1 MB per foto.</p>
+    </div>
+</div>
+
+@if (session('success'))
+    <div class="ad-alert ad-alert-success">
+        {{ session('success') }}
+    </div>
+@endif
+
+@if ($errors->any())
+    <div class="ad-alert ad-alert-error">
+        @foreach ($errors->all() as $error)
+            <p>{{ $error }}</p>
+        @endforeach
+    </div>
+@endif
+
+<section class="ad-card" id="formGaleri">
+    <div class="ad-card-head">
+        <h3>{{ $editing ? 'Ubah Foto Galeri' : 'Tambah Foto Galeri' }}</h3>
+    </div>
+
+    <form method="POST"
+          action="{{ $editing ? route('admin.galeri.update', $editing) : route('admin.galeri.store') }}"
+          enctype="multipart/form-data">
+        @csrf
+        @if ($editing)
+            @method('PUT')
+        @endif
+
+        <div class="ad-form-grid">
+            <div class="ad-field">
+                <label for="judul">Judul Foto</label>
+                <input type="text" id="judul" name="judul" maxlength="150" required
+                       value="{{ old('judul', $editing?->judul) }}"
+                       placeholder="Contoh: Pembibitan Tanaman TOGA">
+            </div>
+
+            <div class="ad-field">
+                <label for="keterangan">Keterangan</label>
+                <input type="text" id="keterangan" name="keterangan" maxlength="255"
+                       value="{{ old('keterangan', $editing?->keterangan) }}"
+                       placeholder="Contoh: Kebun Pembibitan Blok A">
+            </div>
+
+            <div class="ad-field">
+                <label for="urutan">Urutan Tampil</label>
+                <input type="number" id="urutan" name="urutan" min="0" max="255"
+                       value="{{ old('urutan', $editing?->urutan ?? 0) }}">
+            </div>
+
+            <div class="ad-field">
+                <label for="foto">Foto</label>
+                @if ($editing)
+                    <img src="{{ $editing->foto_url }}" alt="{{ $editing->judul }}" class="ad-thumb" style="margin-bottom:10px;">
+                    <small>Biarkan kosong jika foto tidak ingin diganti.</small>
+                @endif
+                <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp"
+                       {{ $editing ? '' : 'required' }}>
+            </div>
+        </div>
+
+        <div class="ad-form-actions">
+            @if ($editing)
+                <a href="{{ route('admin.galeri.index') }}" class="ad-btn ad-btn-light">Batal</a>
+            @endif
+            <button type="submit" class="ad-btn ad-btn-primary">Simpan Foto</button>
+        </div>
+    </form>
+</section>
+
+<section class="ad-card ad-card-table">
+    <div class="ad-card-head">
+        <h3>Daftar Galeri ({{ $galeris->count() }}/8)</h3>
+    </div>
+
+    <div class="gallery-grid">
+        @forelse ($galeris as $galeri)
+            <article class="gallery-card">
+                <img src="{{ $galeri->foto_url }}" alt="{{ $galeri->judul }}">
+                <div class="gallery-caption">
+                    <h4>{{ $galeri->judul }}</h4>
+                    @if ($galeri->keterangan)
+                        <span>{{ $galeri->keterangan }}</span>
+                    @endif
+                    <div style="margin-top:10px; display:flex; gap:8px;">
+                        <a href="{{ route('admin.galeri.index', ['edit' => $galeri->id]) }}#formGaleri"
+                           class="ad-btn-sm ad-btn-edit">Edit</a>
+                        <form method="POST" action="{{ route('admin.galeri.destroy', $galeri) }}"
+                              onsubmit="return confirm('Hapus foto ini dari galeri?');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="ad-btn-sm ad-btn-delete">Hapus</button>
+                        </form>
+                    </div>
+                </div>
+            </article>
+        @empty
+            <p>Belum ada foto galeri.</p>
+        @endforelse
+    </div>
+</section>
+@endsection
