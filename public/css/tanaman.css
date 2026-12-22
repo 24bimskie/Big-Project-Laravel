@@ -677,3 +677,13 @@
         flex-basis: 100%;
     }
 }
+/* ======================================
+   FORM TAMBAH TANAMAN HERBAL
+   Membuat kotak formulir berada di tengah
+====================================== */
+
+.tanaman-page .form-card-max {
+    width: 100%;
+    max-width: 870px;
+    margin: 24px auto;
+}
