@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
 @section('title', 'Kelola Dana Desa - andoherb')
-@section('page-title', 'Kelola Pengelolaan Dana Desa')
-@section('page-subtitle', 'Catat pemasukan dan pengeluaran dana desa wisata serta pantau saldo akhir secara otomatis')
+@section('page-title', 'Kelola Dana Desa')
+@section('page-subtitle', 'Catat pemasukan dan pengeluaran dana desa, serta pantau saldo akhir secara otomatis')
 
 @section('content')
     <!-- Ringkasan Otomatis dari Database -->
@@ -52,13 +52,13 @@
             </div>
             <div class="action-btn-group">
                 <form method="GET" action="{{ route('admin.dana.index') }}" class="inline-filter-form">
-                    <select name="bulan" class="filter-select-sm">
+                    <select name="bulan" class="filter-select-sm drop-down">
                         <option value="">Semua Bulan</option>
                         @foreach ([1=>'Januari',2=>'Februari',3=>'Maret',4=>'April',5=>'Mei',6=>'Juni',7=>'Juli',8=>'Agustus',9=>'September',10=>'Oktober',11=>'November',12=>'Desember'] as $num => $namaBln)
                             <option value="{{ $num }}" {{ (string) request('bulan') === (string) $num ? 'selected' : '' }}>{{ $namaBln }}</option>
                         @endforeach
                     </select>
-                    <select name="tahun" class="filter-select-sm">
+                    <select name="tahun" class="filter-select-sm drop-down">
                         <option value="">Semua Tahun</option>
                         @for ($yr = date('Y'); $yr >= 2024; $yr--)
                             <option value="{{ $yr }}" {{ (string) request('tahun') === (string) $yr ? 'selected' : '' }}>{{ $yr }}</option>
@@ -77,15 +77,15 @@
             </div>
         </div>
 
-        <div class="table-responsive">
+        <div class="table-responsive dana-index-page">
             <table class="data-table">
                 <thead>
                     <tr>
                         <th>Tanggal Transaksi</th>
                         <th>Jenis Transaksi</th>
                         <th>Keterangan</th>
-                        <th class="text-right">Jumlah Dana</th>
-                        <th class="text-right">Aksi</th>
+                        <th>Jumlah Dana</th>
+                        <th>Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -100,10 +100,10 @@
                                 @endif
                             </td>
                             <td class="font-medium">{{ $trx->keterangan }}</td>
-                            <td class="text-right whitespace-nowrap font-bold {{ $trx->jenis_transaksi === 'pemasukan' ? 'text-emerald' : 'text-amber' }}">
+                            <td class="whitespace-nowrap font-bold {{ $trx->jenis_transaksi === 'pemasukan' ? 'text-emerald' : 'text-amber' }}">
                                 {{ $trx->jenis_transaksi === 'pemasukan' ? '+' : '-' }} Rp {{ number_format($trx->jumlah_dana, 0, ',', '.') }}
                             </td>
-                            <td class="text-right whitespace-nowrap">
+                            <td class="whitespace-nowrap">
                                 <div class="action-btn-group">
                                     <a href="{{ route('admin.dana.edit', $trx) }}" class="btn-outline-sm" title="Edit">
                                         <i data-lucide="pencil"></i>

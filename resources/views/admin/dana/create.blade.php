@@ -2,7 +2,7 @@
 
 @section('title', 'Tambah Transaksi Dana Desa - andoherb')
 @section('page-title', 'Tambah Transaksi Dana Desa')
-@section('page-subtitle', 'Catat transaksi pemasukan atau pengeluaran anggaran desa wisata')
+@section('page-subtitle', 'Catat transaksi pemasukan atau pengeluaran anggaran desa')
 
 @section('content')
     <div class="panel-card form-card-max">
@@ -31,7 +31,7 @@
 
                 <div class="form-group">
                     <label for="jenis_transaksi" class="form-label">Jenis Transaksi <span class="req">*</span></label>
-                    <select id="jenis_transaksi" name="jenis_transaksi" class="form-control @error('jenis_transaksi') is-invalid @enderror" required>
+                    <select id="jenis_transaksi" name="jenis_transaksi" class="form-control drop-down @error('jenis_transaksi') is-invalid @enderror" required>
                         <option value="pemasukan" {{ old('jenis_transaksi') === 'pemasukan' ? 'selected' : '' }}>Pemasukan</option>
                         <option value="pengeluaran" {{ old('jenis_transaksi') === 'pengeluaran' ? 'selected' : '' }}>Pengeluaran</option>
                     </select>

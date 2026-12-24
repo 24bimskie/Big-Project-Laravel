@@ -31,9 +31,9 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="tanaman_id" class="form-label">Tanaman Herbal yang Digunakan</label>
+                    <label for="tanaman_id" class="form-label">Tanaman Obat yang Digunakan</label>
                     <select id="tanaman_id" name="tanaman_id" class="form-control select-tanaman-herbal @error('tanaman_id') is-invalid @enderror">
-                        <option value="">-- Pilih Tanaman Herbal --</option>
+                        <option value="">-- Pilih Tanaman Obat --</option>
                         @foreach ($tanamans as $tanaman)
                             <option value="{{ $tanaman->id }}" {{ (string) old('tanaman_id', $resep->tanaman_id) === (string) $tanaman->id ? 'selected' : '' }}>
                                 {{ $tanaman->nama_tanaman }} ({{ $tanaman->nama_ilmiah }})
