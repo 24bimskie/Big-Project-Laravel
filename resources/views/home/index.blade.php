@@ -62,7 +62,7 @@
             <div class="section-header-row">
                 <div>
                     <span class="section-eyebrow">Tentang Kami</span>
-                    <h2 class="section-heading">Profil &amp; Sejarah Desa Wisata</h2>
+                    <h2 class="section-heading">Profil &amp; Sejarah Desa Andongrejo</h2>
                 </div>
                 <a href="{{ route('pengunjung.profil') }}" class="link-arrow-forest">
                     <span>Lihat Profil Selengkapnya</span>
@@ -72,7 +72,7 @@
 
             @if ($profils->isEmpty())
                 <div class="empty-state-card">
-                    <p class="empty-state-title">Belum ada data profil desa</p>
+                    <p class="empty-state-title">Profil desa sedang disiapkan</p>
                     <p class="empty-state-sub">Informasi profil dan sejarah akan ditampilkan di sini setelah tersedia.</p>
                 </div>
             @else
@@ -123,7 +123,7 @@
                             <i data-lucide="map-pin"></i>
                             <div>
                                 <span class="info-tile-label">Alamat Lengkap</span>
-                                <p class="info-tile-value">{{ $utama->alamat ?? 'Desa Andongrejo, Kec. Tempurejo, Kab. Jember, Jawa Timur' }}</p>
+                                <p class="info-tile-value">{{ $utama->alamat ?? 'Andongrejo, Kec. Tempurejo, Kabupaten Jember, Jawa Timur 68173' }}</p>
                                 @if ($utama && $utama->maps_url)
                                     <a href="{{ $utama->maps_url }}" target="_blank" rel="noopener" class="link-arrow-forest">
                                         <span>Buka di Google Maps</span>
@@ -172,7 +172,7 @@
         <div class="container-app">
             <div class="section-header-center">
                 <span class="section-eyebrow">Dokumentasi Kegiatan</span>
-                <h2 class="section-heading">Galeri Desa Wisata Andongrejo</h2>
+                <h2 class="section-heading">Galeri Desa Andongrejo</h2>
                 <p class="section-desc">Suasana kebun biofarmaka, praktik panen rimpang, dan lokakarya pengolahan jamu tradisional bersama warga desa.</p>
             </div>
 
@@ -210,14 +210,14 @@
         <div class="container-app">
             <div class="page-intro-header">
                 <span class="section-eyebrow">Profil Wilayah &amp; Sejarah</span>
-                <h1 class="page-main-title">{{ $profilUtama?->nama_desa ?? 'Profil Desa Wisata' }}</h1>
-                <p class="section-desc">Kenali profil dan potensi desa wisata herbal, termasuk informasi wilayah, akses, fasilitas, dan jam kunjungan.</p>
+                <h1 class="page-main-title">{{ $profilUtama?->nama_desa ?? 'Profil Desa Andongrejo' }}</h1>
+                <p class="section-desc">Kenali potensi desa Andongrejo, termasuk informasi wilayah, akses, fasilitas, dan jam kunjungan.</p>
             </div>
 
             @if ($profils->isEmpty())
                 <div class="empty-state-card">
-                    <p class="empty-state-title">Data profil desa belum tersedia</p>
-                    <p class="empty-state-sub">Silakan tambahkan informasi melalui menu Kelola Profil Desa pada Panel Admin.</p>
+                    <p class="empty-state-title">Profil desa sedang disiapkan</p>
+                    <p class="empty-state-sub">Informasi profil dan sejarah akan ditampilkan di sini setelah tersedia.</p>
                 </div>
             @else
                 <div class="stack-lg">
@@ -334,8 +334,8 @@
         <div class="container-app">
             <div class="section-header-center">
                 <span class="section-eyebrow">Dokumentasi Desa</span>
-                <h2 class="section-heading">Galeri Desa Wisata Herbal</h2>
-                <p class="section-desc">Suasana kebun biofarmaka, kegiatan edukasi, dan aktivitas pengelolaan tanaman herbal desa.</p>
+                <h2 class="section-heading">Galeri Desa Andongrejo</h2>
+                <p class="section-desc">Suasana kebun biofarmaka, kegiatan edukasi, dan pengelolaan tanaman obat.</p>
             </div>
 
             <div class="gallery-grid">
@@ -373,15 +373,15 @@
             <div class="page-intro-header">
                 <span class="section-eyebrow">Katalog Biofarmaka</span>
                 <h1 class="page-main-title">Katalog Tanaman Obat Desa</h1>
-                <p class="section-desc">Telusuri koleksi tanaman herbal berdasarkan nama tanaman, nama ilmiah, maupun kategori bagian yang dimanfaatkan.</p>
+                <p class="section-desc">Telusuri koleksi tanaman obat berdasarkan nama tanaman, nama ilmiah, maupun kategori bagian yang dimanfaatkan.</p>
             </div>
 
             <form method="GET" action="{{ route('pengunjung.tanaman') }}" class="filter-bar-card">
                 <div class="filter-input-group">
                     <i data-lucide="search"></i>
-                    <input type="text" name="q" value="{{ $searchQuery ?? '' }}" placeholder="Cari nama tanaman, nama ilmiah, atau manfaat...">
+                    <input type="text" name="q" value="{{ $searchQuery ?? '' }}" placeholder="Cari nama tanaman atau nama ilmiah...">
                 </div>
-                <select name="kategori" class="filter-select">
+                <select name="kategori" class="filter-select drop-down">
                     <option value="">Semua Kategori</option>
                     @foreach (['Rimpang', 'Daun', 'Buah', 'Bunga', 'Lainnya'] as $kat)
                         <option value="{{ $kat }}" {{ ($filterKategori ?? '') === $kat ? 'selected' : '' }}>Kategori: {{ $kat }}</option>
@@ -451,7 +451,7 @@
             <form action="{{ route('pengunjung.resep') }}" method="GET" class="visitor-resep-search">
                 <div class="visitor-resep-search-field">
                     <i data-lucide="search"></i>
-                    <input type="text" name="q" value="{{ $searchQuery ?? '' }}" placeholder="Cari nama resep atau tanaman herbal...">
+                    <input type="text" name="q" value="{{ $searchQuery ?? '' }}" placeholder="Cari nama resep atau tanaman obat...">
                 </div>
 
                 <button type="submit" class="visitor-resep-search-button">Cari</button>
@@ -519,8 +519,8 @@
         <div class="container-app">
             <div class="page-intro-header">
                 <span class="section-eyebrow">Akuntabilitas Publik</span>
-                <h1 class="page-main-title">Transparansi Pengelolaan Dana Desa Wisata</h1>
-                <p class="section-desc">Laporan terbuka realisasi pemasukan, pengeluaran, dan sisa anggaran pengembangan desa wisata edukasi tanaman herbal.</p>
+                <h1 class="page-main-title">Transparansi Pengelolaan Dana Desa</h1>
+                <p class="section-desc">Laporan terbuka realisasi pemasukan, pengeluaran, dan sisa anggaran pengembangan desa.</p>
             </div>
 
             <div class="grid-3-col mb-6">
@@ -565,13 +565,13 @@
                 <div class="panel-card-header">
                     <h3 class="panel-card-title">Tabel Pemasukan dan Pengeluaran</h3>
                     <form method="GET" action="{{ route('pengunjung.dana') }}" class="inline-filter-form">
-                        <select name="bulan" class="filter-select-sm">
+                        <select name="bulan" class="filter-select-sm drop-down">
                             <option value="">Semua Bulan</option>
                             @foreach ([1=>'Januari',2=>'Februari',3=>'Maret',4=>'April',5=>'Mei',6=>'Juni',7=>'Juli',8=>'Agustus',9=>'September',10=>'Oktober',11=>'November',12=>'Desember'] as $num => $namaBln)
                                 <option value="{{ $num }}" {{ (string)($filterBulan ?? '') === (string)$num ? 'selected' : '' }}>{{ $namaBln }}</option>
                             @endforeach
                         </select>
-                        <select name="tahun" class="filter-select-sm">
+                        <select name="tahun" class="filter-select-sm drop-down">
                             <option value="">Semua Tahun</option>
                             @for ($yr = date('Y'); $yr >= 2024; $yr--)
                                 <option value="{{ $yr }}" {{ (string)($filterTahun ?? '') === (string)$yr ? 'selected' : '' }}>{{ $yr }}</option>
