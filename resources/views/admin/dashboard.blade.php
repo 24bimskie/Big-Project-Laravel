@@ -2,7 +2,7 @@
 
 @section('title', 'Dashboard Admin - andoherb')
 @section('page-title', 'Dashboard Utama')
-@section('page-subtitle', 'Ringkasan data wisata herbal, katalog biofarmaka, dan transparansi anggaran desa')
+@section('page-subtitle', 'Ringkasan informasi desa, katalog tanaman obat, resep herbal, dan transparansi anggaran desa')
 
 @section('content')
     <!-- Kartu Statistik Utama -->
@@ -18,7 +18,7 @@
 
         <div class="metric-card">
             <div class="metric-card-top">
-                <span class="metric-label">Tanaman Herbal</span>
+                <span class="metric-label">Tanaman Obat</span>
                 <span class="metric-icon sage"><i data-lucide="leaf"></i></span>
             </div>
             <div class="metric-value">{{ $jumlahTanaman }} Spesies</div>
@@ -83,7 +83,7 @@
         <div class="panel-card flex-between-col">
             <div>
                 <h3 class="panel-card-title">Pintasan Pengelolaan Konten</h3>
-                <p class="panel-card-sub mb-4">Tambah atau perbarui informasi desa wisata secara cepat</p>
+                <p class="panel-card-sub mb-4">Tambah atau perbarui informasi secara cepat</p>
 
                 <div class="quick-action-list">
                     <a href="{{ route('admin.profil.create') }}" class="quick-action-item">
@@ -96,8 +96,8 @@
                     <a href="{{ route('admin.tanaman.create') }}" class="quick-action-item">
                         <span class="qa-icon"><i data-lucide="sprout"></i></span>
                         <div>
-                            <div class="qa-title">Tambah Tanaman Herbal Baru</div>
-                            <div class="qa-sub">Input nama ilmiah, manfaat, dan cara penggunaan</div>
+                            <div class="qa-title">Tambah Tanaman Obat Baru</div>
+                            <div class="qa-sub">Input nama ilmiah, manfaat, dan penggunaan</div>
                         </div>
                     </a>
                     <a href="{{ route('admin.resep.create') }}" class="quick-action-item">
@@ -127,11 +127,11 @@
             <a href="{{ route('admin.dana.index') }}" class="btn-outline-cream">Lihat Semua Transaksi</a>
         </div>
 
-        <div class="table-responsive">
+        <div class="table-responsive dashboard-page">
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th>Tanggal</th>
+                        <th>Tanggal Transaksi</th>
                         <th>Jenis Transaksi</th>
                         <th>Keterangan</th>
                         <th class="text-right">Jumlah Dana</th>

@@ -2,7 +2,7 @@
 
 @section('title', 'Kelola Profil Desa')
 @section('page-title', 'Kelola Profil Desa')
-@section('page-subtitle', 'Kelola sejarah, deskripsi, lokasi, dan informasi penting Desa Wisata Herbal')
+@section('page-subtitle', 'Kelola sejarah, deskripsi, lokasi, dan informasi penting desa')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/andoherb-admin.css') }}">

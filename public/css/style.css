@@ -1290,6 +1290,39 @@ img {
     text-align: center;
 }
 
+.dashboard-page .data-table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.dashboard-page .data-table th:nth-child(1),
+.dashboard-page .data-table td:nth-child(1) {
+    width: 8%;
+    max-width: 8%;
+    text-align: center;
+}
+
+.dashboard-page .data-table th:nth-child(2),
+.dashboard-page .data-table td:nth-child(2) {
+    width: 7%;
+    max-width: 7%;
+    text-align: center;
+}
+
+.dashboard-page .data-table th:nth-child(3),
+.dashboard-page .data-table td:nth-child(3) {
+    width: 32%;
+    max-width: 32%;
+    text-align: left;
+}
+
+.dashboard-page .data-table th:nth-child(4),
+.dashboard-page .data-table td:nth-child(4) {
+    width: 10%;
+    max-width: 10%;
+    text-align: right;
+}
+
 .data-table th.text-right,
 .data-table td.text-right {
     text-align: right;
