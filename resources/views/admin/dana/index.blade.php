@@ -83,71 +83,72 @@
                 </p>
             </div>
 
+<div class="action-btn-group">
+
+    <form method="GET"
+          action="{{ route('admin.dana.index') }}"
+          class="inline-filter-form">
+
+        <select name="bulan" class="filter-select-sm drop-down">
+            <option value="">Semua Bulan</option>
+
+            @foreach([
+                1 => 'Januari',
+                2 => 'Februari',
+                3 => 'Maret',
+                4 => 'April',
+                5 => 'Mei',
+                6 => 'Juni',
+                7 => 'Juli',
+                8 => 'Agustus',
+                9 => 'September',
+                10 => 'Oktober',
+                11 => 'November',
+                12 => 'Desember'
+            ] as $num => $namaBln)
+
+                <option value="{{ $num }}"
+                    {{ (string) request('bulan') === (string) $num ? 'selected' : '' }}>
+                    {{ $namaBln }}
+                </option>
+
+            @endforeach
+        </select>
+
+        <select name="tahun" class="filter-select-sm drop-down">
+            <option value="">Semua Tahun</option>
+
+            @foreach($availableYears as $year)
+                <option value="{{ $year }}"
+                    {{ (string) request('tahun') === (string) $year ? 'selected' : '' }}>
+                    {{ $year }}
+                </option>
+            @endforeach
+        </select>
+
+        <button type="submit" class="btn-outline-sm">
+            <i data-lucide="filter"></i>
+            Filter
+        </button>
+
+        @if(request()->filled('bulan') || request()->filled('tahun'))
+            <a href="{{ route('admin.dana.index') }}"
+               class="btn-outline-sm">
+                <i data-lucide="refresh-ccw"></i>
+                Reset
+            </a>
+        @endif
+
+    </form>
+
             <a href="{{ route('admin.dana.create') }}" class="btn-forest-solid">
                 <i data-lucide="plus"></i>
                 <span>Tambah Transaksi</span>
             </a>
         </div>
 
-        {{-- Filter --}}
-        <div class="p-4">
-            <form method="GET"
-                  action="{{ route('admin.dana.index') }}"
-                  class="inline-filter-form">
-
-                <select name="bulan" class="filter-select-sm">
-                    <option value="">Semua Bulan</option>
-
-                    @foreach([
-                        1 => 'Januari',
-                        2 => 'Februari',
-                        3 => 'Maret',
-                        4 => 'April',
-                        5 => 'Mei',
-                        6 => 'Juni',
-                        7 => 'Juli',
-                        8 => 'Agustus',
-                        9 => 'September',
-                        10 => 'Oktober',
-                        11 => 'November',
-                        12 => 'Desember'
-                    ] as $num => $namaBln)
-
-                        <option value="{{ $num }}"
-                            {{ (string) request('bulan') === (string) $num ? 'selected' : '' }}>
-                            {{ $namaBln }}
-                        </option>
-
-                    @endforeach
-                </select>
-
-                <select name="tahun" class="filter-select-sm">
-                    <option value="">Semua Tahun</option>
-
-                    @foreach($availableYears as $year)
-                        <option value="{{ $year }}"
-                            {{ (string) request('tahun') === (string) $year ? 'selected' : '' }}>
-                            {{ $year }}
-                        </option>
-                    @endforeach
-                </select>
-
-                <button type="submit" class="btn-outline-sm">
-                    <i data-lucide="filter"></i>
-                    Filter
-                </button>
-
-                @if(request()->filled('bulan') || request()->filled('tahun'))
-                    <a href="{{ route('admin.dana.index') }}" class="btn-outline-sm">
-                        <i data-lucide="refresh-ccw"></i>
-                        Reset
-                    </a>
-                @endif
-            </form>
-        </div>
-
-        {{-- Tabel --}}
-        <div class="table-responsive">
+{{-- Tabel --}}
+<div class="table-responsive dana-index-page">
             <table class="data-table">
                 <thead>
                     <tr>
@@ -155,8 +156,8 @@
                         <th>Tanggal Transaksi</th>
                         <th>Jenis Transaksi</th>
                         <th>Keterangan</th>
-                        <th class="text-right">Jumlah Dana</th>
-                        <th class="text-right">Aksi</th>
+                        <th>Jumlah Dana</th>
+                        <th>Aksi</th>
                     </tr>
                 </thead>
 

@@ -41,7 +41,7 @@ Aplikasi web berbasis **Laravel 13**, **PHP 8.3+**, **MySQL**, **Blade Template*
    ```bash
    php artisan key:generate
    ```
-8. Jalankan migration (dan opsional `--seed` untuk data awal):
+8. Jika ingin membuat akun admin dan data contoh, isi `ADMIN_SEED_NAME`, `ADMIN_SEED_EMAIL`, dan `ADMIN_SEED_PASSWORD` di `.env` dengan kredensial lokal yang kuat. Jangan commit atau membagikan file `.env`. Kemudian jalankan migration dan seeder:
    ```bash
    php artisan migrate --seed
    ```

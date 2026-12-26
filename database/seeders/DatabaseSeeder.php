@@ -14,13 +14,22 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
-            ['email' => 'supri@gmail.com'],
-            [
-                'name' => 'Supri',
-                'password' => Hash::make('supri123'),
-            ]
-        );
+        // Akun admin dibaca dari config/admin_seed.php (nilainya diisi di .env), bukan ditulis di kode.
+        $adminEmail = config('admin_seed.email');
+        $adminPassword = config('admin_seed.password');
+
+        if ($adminEmail && $adminPassword) {
+            // firstOrCreate agar password yang sudah diganti tidak ikut ter-reset.
+            User::firstOrCreate(
+                ['email' => $adminEmail],
+                [
+                    'name' => config('admin_seed.name') ?: 'Admin',
+                    'password' => Hash::make($adminPassword),
+                ]
+            );
+        } else {
+            $this->command?->warn('ADMIN_SEED_EMAIL dan ADMIN_SEED_PASSWORD belum diisi di .env, akun admin tidak dibuat.');
+        }
 
         if (ProfilDesa::count() === 0) {
             ProfilDesa::create([
@@ -37,18 +46,9 @@ class DatabaseSeeder extends Seeder
                 'visi_misi' => 'Melestarikan tanaman biofarmaka sekaligus memberdayakan masyarakat melalui pendidikan, wisata, dan pengolahan herbal berkelanjutan.',
                 'is_utama' => true,
             ]);
-        } else {
-            $profilUtama = ProfilDesa::latest()->first();
-            ProfilDesa::query()->update(['is_utama' => false]);
-            $profilUtama->update([
-                'jam_operasional' => 'Setiap hari, 07.30 – 16.30 WIB',
-                'nomor_telepon' => '+62 812-3456-7890',
-                'email' => 'sekretariat@desawisataherbal.id',
-                'luas_wilayah' => '4,5 Ha',
-                'jumlah_penduduk' => 1250,
-                'visi_misi' => 'Melestarikan tanaman biofarmaka sekaligus memberdayakan masyarakat melalui pendidikan, wisata, dan pengolahan herbal berkelanjutan.',
-                'is_utama' => true,
-            ]);
+        } elseif (! ProfilDesa::where('is_utama', true)->exists()) {
+            // Data lama belum punya profil utama: tandai profil terbaru tanpa mengubah isinya.
+            ProfilDesa::latest('id')->first()?->update(['is_utama' => true]);
         }
 
         if (Tanaman::count() === 0) {

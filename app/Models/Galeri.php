@@ -25,7 +25,6 @@ class Galeri extends Model
             return Storage::url($this->foto);
         }
 
-        // Gunakan gambar pengganti jika file galeri tidak tersedia.
-        return 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=700&q=80';
+        return asset('images/default/KebunHerbal.jpeg');
     }
 }

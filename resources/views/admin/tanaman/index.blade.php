@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Kelola Tanaman Herbal - andoherb')
-@section('page-title', 'Kelola Tanaman Herbal')
+@section('title', 'Kelola Tanaman Obat - andoherb')
+@section('page-title', 'Kelola Tanaman Obat')
 @section('page-subtitle', 'Kelola katalog tanaman obat, nama ilmiah, kategori, manfaat, dan foto')
 
 @section('content')
@@ -14,7 +14,7 @@
             {{-- Header tabel --}}
             <div class="panel-card-header">
                 <div>
-                    <h2 class="panel-card-title">Daftar Tanaman Herbal</h2>
+                    <h2 class="panel-card-title">Daftar Tanaman Obat</h2>
                     <p class="panel-card-sub">
                         Total {{ $tanamans->count() }} tanaman obat tercatat di database
                     </p>

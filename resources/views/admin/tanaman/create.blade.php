@@ -75,7 +75,7 @@
                                 name="kategori"
                                 class="form-control @error('kategori') is-invalid @enderror"
                                 required>
-                            @foreach (['Rimpang', 'Daun', 'Buah', 'Bunga', 'Lainnya'] as $kat)
+                            @foreach (['Rimpang', 'Daun', 'Buah', 'Bunga', 'Batang', 'Lainnya'] as $kat)
                                 <option value="{{ $kat }}"
                                     {{ old('kategori', 'Rimpang') === $kat ? 'selected' : '' }}>
                                     {{ $kat }}

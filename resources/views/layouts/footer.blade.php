@@ -21,13 +21,14 @@
                     <li><a href="{{ route('pengunjung.tanaman') }}">Katalog Tanaman Obat</a></li>
                     <li><a href="{{ route('pengunjung.resep') }}">Resep &amp; Olahan Herbal</a></li>
                     <li><a href="{{ route('pengunjung.dana') }}">Transparansi Dana Desa</a></li>
+                    <li><a href="{{ route('pengunjung.galeri') }}">Galeri Desa</a></li>
                 </ul>
             </div>
 
             <div class="footer-col">
                 <h4 class="footer-heading">Kontak &amp; Sekretariat Desa</h4>
                 <ul class="footer-list">
-                    <li><i data-lucide="map-pin"></i> {{ $profilUtama->alamat ?? 'Jl. Raya Wisata Herbal Km. 12, Desa Edukasi Asri' }}</li>
+                    <li><i data-lucide="map-pin"></i> {{ $profilUtama->alamat ?? 'Alamat desa belum dilengkapi' }}</li>
                     <li><i data-lucide="phone"></i> {{ $profilUtama->nomor_telepon ?? '+62 812-3456-7890' }}</li>
                     <li><i data-lucide="mail"></i> {{ $profilUtama->email ?? 'sekretariat@desawisataherbal.id' }}</li>
                 </ul>

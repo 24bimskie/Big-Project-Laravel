@@ -30,7 +30,7 @@
                 <a href="{{ route('pengunjung.tanaman') }}" class="{{ ($activeTab ?? '') === 'tanaman' ? 'active' : '' }}">Tanaman Obat</a>
                 <a href="{{ route('pengunjung.resep') }}" class="{{ ($activeTab ?? '') === 'resep' ? 'active' : '' }}">Resep Herbal</a>
                 <a href="{{ route('pengunjung.dana') }}" class="{{ ($activeTab ?? '') === 'dana' ? 'active' : '' }}">Dana Desa</a>
-                <a href="{{ route('home') }}#profil">Galeri Wisata</a>
+                <a href="{{ route('pengunjung.galeri') }}" class="{{ ($activeTab ?? '') === 'galeri' ? 'active' : '' }}">Galeri Wisata</a>
                 <a href="{{ route('home') }}#lokasi">Kontak</a>
 
                 <!-- Tombol versi mobile -->

@@ -41,7 +41,7 @@
                 <div class="form-group">
                     <label for="kategori" class="form-label">Kategori <span class="req">*</span></label>
                     <select id="kategori" name="kategori" class="form-control @error('kategori') is-invalid @enderror" required>
-                        @foreach (['Rimpang', 'Daun', 'Buah', 'Bunga', 'Lainnya'] as $kat)
+                        @foreach (['Rimpang', 'Daun', 'Buah', 'Bunga', 'Batang', 'Lainnya'] as $kat)
                             <option value="{{ $kat }}" {{ old('kategori', $tanaman->kategori) === $kat ? 'selected' : '' }}>{{ $kat }}</option>
                         @endforeach
                     </select>

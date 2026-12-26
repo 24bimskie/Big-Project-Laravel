@@ -4,11 +4,15 @@
 
 @section('content')
 
+@php
+    $namaDesaPublik = $profilUtama?->nama_desa ?? 'Desa Wisata Herbal';
+@endphp
+
 @if (($activeTab ?? 'home') === 'home')
     <!-- HERO SECTION -->
     <section class="hero-section">
         <div class="hero-bg">
-            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=80" alt="Perkebunan Tanaman Herbal Desa Wisata">
+            <img src="{{ asset('images/default/HeroBg.jpeg') }}" alt="Kebun Edukasi Tanaman Obat {{ $namaDesaPublik }}">
             <div class="hero-overlay"></div>
         </div>
 
@@ -18,14 +22,14 @@
                     <i data-lucide="leaf"></i>
                     Agrowisata &amp; Konservasi Biofarmaka
                 </span>
-                <h1 class="hero-title">Jelajahi Desa Wisata Edukasi Tanaman Herbal</h1>
+                <h1 class="hero-title">Jelajahi {{ $namaDesaPublik }}</h1>
                 <p class="hero-subtitle">
-                    Temukan kekayaan ratusan spesies tanaman obat nusantara, pelajari teknik budidaya organik serta pengolahan jamu tradisional langsung dari petani dan peramu lokal.
+                    Wisata edukasi tanaman herbal, pelestarian tanaman obat, dan pengembangan jamu tradisional berbasis potensi lokal.
                 </p>
                 <div class="hero-actions">
                     <a href="{{ route('pengunjung.tanaman') }}" class="btn-sage-solid">
                         <i data-lucide="search"></i>
-                        <span>Jelajahi Tanaman Herbal</span>
+                        <span>Jelajahi Tanaman Obat</span>
                     </a>
                     <a href="{{ route('pengunjung.profil') }}" class="btn-glass-light">
                         <span>Kenali Desa Kami</span>
@@ -62,7 +66,7 @@
             <div class="section-header-row">
                 <div>
                     <span class="section-eyebrow">Tentang Kami</span>
-                    <h2 class="section-heading">Profil &amp; Sejarah Desa Wisata</h2>
+                    <h2 class="section-heading">Profil &amp; Sejarah {{ $namaDesaPublik }}</h2>
                 </div>
                 <a href="{{ route('pengunjung.profil') }}" class="link-arrow-forest">
                     <span>Lihat Profil Selengkapnya</span>
@@ -72,8 +76,8 @@
 
             @if ($profils->isEmpty())
                 <div class="empty-state-card">
-                    <p class="empty-state-title">Belum ada data profil desa</p>
-                    <p class="empty-state-sub">Silakan tambahkan informasi profil desa melalui Panel Admin.</p>
+                    <p class="empty-state-title">Profil desa sedang disiapkan</p>
+                    <p class="empty-state-sub">Informasi profil dan sejarah akan ditampilkan di sini setelah tersedia.</p>
                 </div>
             @else
                 <div class="grid-2-col">
@@ -123,7 +127,7 @@
                             <i data-lucide="map-pin"></i>
                             <div>
                                 <span class="info-tile-label">Alamat Lengkap</span>
-                                <p class="info-tile-value">{{ $utama->alamat ?? 'Jl. Raya Wisata Herbal Km. 12, Desa Edukasi Asri' }}</p>
+                                <p class="info-tile-value">{{ $utama->alamat ?? 'Alamat desa belum dilengkapi' }}</p>
                                 @if ($utama && $utama->maps_url)
                                     <a href="{{ $utama->maps_url }}" target="_blank" rel="noopener" class="link-arrow-forest">
                                         <span>Buka di Google Maps</span>
@@ -152,10 +156,10 @@
                 </div>
 
                 <div class="location-visual-col">
-                    <div class="location-banner-card" style="background-image: linear-gradient(to top, rgba(15,36,25,0.88), rgba(22,51,36,0.35)), url('{{ $utama ? $utama->foto_url : 'https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1000&q=80' }}');">
+                    <div class="location-banner-card" style="background-image: linear-gradient(to top, rgba(15,36,25,0.88), rgba(22,51,36,0.35)), url('{{ $utama ? $utama->foto_url : asset('images/default/KebunHerbal.jpeg') }}');">
                         <span class="coord-pill">
                             <i data-lucide="navigation-2"></i>
-                            Desa Wisata Edukasi Tanaman Herbal
+                            {{ $namaDesaPublik }}
                         </span>
                         <div>
                             <h3 class="location-banner-title">Rute Wisatawan &amp; Rombongan</h3>
@@ -172,7 +176,7 @@
         <div class="container-app">
             <div class="section-header-center">
                 <span class="section-eyebrow">Dokumentasi Kegiatan</span>
-                <h2 class="section-heading">Galeri Desa Wisata Herbal</h2>
+                <h2 class="section-heading">Galeri {{ $namaDesaPublik }}</h2>
                 <p class="section-desc">Suasana kebun biofarmaka, praktik panen rimpang, dan lokakarya pengolahan jamu tradisional bersama warga desa.</p>
             </div>
 
@@ -210,14 +214,14 @@
         <div class="container-app">
             <div class="page-intro-header">
                 <span class="section-eyebrow">Profil Wilayah &amp; Sejarah</span>
-                <h1 class="page-main-title">{{ $profilUtama?->nama_desa ?? 'Profil Desa Wisata' }}</h1>
-                <p class="section-desc">Kenali profil dan potensi desa wisata herbal, termasuk informasi wilayah, akses, fasilitas, dan jam kunjungan.</p>
+                <h1 class="page-main-title">{{ $namaDesaPublik }}</h1>
+                <p class="section-desc">Kenali potensi {{ $namaDesaPublik }}, termasuk informasi wilayah, akses, fasilitas, dan jam kunjungan.</p>
             </div>
 
             @if ($profils->isEmpty())
                 <div class="empty-state-card">
-                    <p class="empty-state-title">Data profil desa belum tersedia</p>
-                    <p class="empty-state-sub">Silakan tambahkan informasi melalui menu Kelola Profil Desa pada Panel Admin.</p>
+                    <p class="empty-state-title">Profil desa sedang disiapkan</p>
+                    <p class="empty-state-sub">Informasi profil dan sejarah akan ditampilkan di sini setelah tersedia.</p>
                 </div>
             @else
                 <div class="stack-lg">
@@ -334,8 +338,46 @@
         <div class="container-app">
             <div class="section-header-center">
                 <span class="section-eyebrow">Dokumentasi Desa</span>
-                <h2 class="section-heading">Galeri Desa Wisata Herbal</h2>
-                <p class="section-desc">Suasana kebun biofarmaka, kegiatan edukasi, dan aktivitas pengelolaan tanaman herbal desa.</p>
+                <h2 class="section-heading">Galeri {{ $namaDesaPublik }}</h2>
+                <p class="section-desc">Suasana kebun biofarmaka, kegiatan edukasi, dan pengelolaan tanaman obat.</p>
+            </div>
+
+            <div class="gallery-grid">
+                @forelse ($galeris as $galeri)
+                    <div class="gallery-card">
+                        <button type="button" class="gallery-image-button"
+                                onclick="openGalleryImage(this)"
+                                data-image="{{ $galeri->foto_url }}"
+                                data-title="{{ $galeri->judul }}"
+                                data-caption="{{ $galeri->keterangan }}"
+                                aria-label="Perbesar foto: {{ $galeri->judul }}">
+                            <img src="{{ $galeri->foto_url }}" alt="{{ $galeri->judul }}">
+                        </button>
+                        <div class="gallery-caption">
+                            <h4>{{ $galeri->judul }}</h4>
+                            @if ($galeri->keterangan)
+                                <span>{{ $galeri->keterangan }}</span>
+                            @endif
+                        </div>
+                    </div>
+                @empty
+                    <div class="empty-state-card gallery-empty-state">
+                        <p class="empty-state-title">Galeri desa sedang disiapkan</p>
+                        <p class="empty-state-sub">Foto suasana dan kegiatan desa akan ditampilkan di sini setelah tersedia.</p>
+                    </div>
+                @endforelse
+            </div>
+        </div>
+    </section>
+
+@elseif ($activeTab === 'galeri')
+    <!-- HALAMAN GALERI DESA -->
+    <section class="section-sage-tinted">
+        <div class="container-app">
+            <div class="page-intro-header">
+                <span class="section-eyebrow">Dokumentasi Desa</span>
+                <h1 class="page-main-title">Galeri {{ $namaDesaPublik }}</h1>
+                <p class="section-desc">Lihat suasana kebun, kegiatan edukasi, dan dokumentasi pengelolaan tanaman obat.</p>
             </div>
 
             <div class="gallery-grid">
@@ -373,15 +415,15 @@
             <div class="page-intro-header">
                 <span class="section-eyebrow">Katalog Biofarmaka</span>
                 <h1 class="page-main-title">Katalog Tanaman Obat Desa</h1>
-                <p class="section-desc">Telusuri koleksi tanaman herbal berdasarkan nama tanaman, nama ilmiah, maupun kategori bagian yang dimanfaatkan.</p>
+                <p class="section-desc">Telusuri koleksi tanaman obat berdasarkan nama tanaman, nama ilmiah, maupun kategori bagian yang dimanfaatkan.</p>
             </div>
 
             <form method="GET" action="{{ route('pengunjung.tanaman') }}" class="filter-bar-card">
                 <div class="filter-input-group">
                     <i data-lucide="search"></i>
-                    <input type="text" name="q" value="{{ $searchQuery ?? '' }}" placeholder="Cari nama tanaman, nama ilmiah, atau manfaat...">
+                    <input type="text" name="q" value="{{ $searchQuery ?? '' }}" placeholder="Cari nama tanaman atau nama ilmiah...">
                 </div>
-                <select name="kategori" class="filter-select">
+                <select name="kategori" class="filter-select drop-down">
                     <option value="">Semua Kategori</option>
                     @foreach (['Rimpang', 'Daun', 'Buah', 'Bunga', 'Lainnya'] as $kat)
                         <option value="{{ $kat }}" {{ ($filterKategori ?? '') === $kat ? 'selected' : '' }}>Kategori: {{ $kat }}</option>
@@ -445,13 +487,13 @@
             <div class="page-intro-header">
                 <span class="section-eyebrow">Racikan Tradisional</span>
                 <h1 class="page-main-title">Katalog Resep &amp; Olahan Herbal</h1>
-                <p class="section-desc">Panduan meracik olahan herbal khas desa Andongrejo lengkap dengan bahan utama, langkah pembuatan, dan informasi keamanan penggunaan.</p>
+                <p class="section-desc">Panduan meracik olahan herbal khas {{ $namaDesaPublik }} lengkap dengan bahan utama, langkah pembuatan, dan informasi keamanan penggunaan.</p>
             </div>
 
             <form action="{{ route('pengunjung.resep') }}" method="GET" class="visitor-resep-search">
                 <div class="visitor-resep-search-field">
                     <i data-lucide="search"></i>
-                    <input type="text" name="q" value="{{ $searchQuery ?? '' }}" placeholder="Cari nama resep atau tanaman herbal...">
+                    <input type="text" name="q" value="{{ $searchQuery ?? '' }}" placeholder="Cari nama resep atau tanaman obat...">
                 </div>
 
                 <button type="submit" class="visitor-resep-search-button">Cari</button>
@@ -592,7 +634,7 @@
 
                 <div class="p-4">
                     <form method="GET" action="{{ route('pengunjung.dana') }}" class="inline-filter-form">
-                        <select name="bulan" class="filter-select-sm">
+                        <select name="bulan" class="filter-select-sm drop-down">
                             <option value="">Semua Bulan</option>
                             @foreach([
                                 1 => 'Januari', 2 => 'Februari', 3 => 'Maret',
@@ -605,8 +647,7 @@
                                 </option>
                             @endforeach
                         </select>
-
-                        <select name="tahun" class="filter-select-sm">
+                        <select name="tahun" class="filter-select-sm drop-down">
                             <option value="">Semua Tahun</option>
                             @foreach($availableYears ?? [] as $year)
                                 <option value="{{ $year }}" {{ (string)($filterTahun ?? '') === (string)$year ? 'selected' : '' }}>

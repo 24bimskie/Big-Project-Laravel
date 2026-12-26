@@ -2,7 +2,7 @@
 
 @section('title', 'Kelola Profil Desa')
 @section('page-title', 'Kelola Profil Desa')
-@section('page-subtitle', 'Kelola sejarah, deskripsi, lokasi, dan informasi penting Desa Wisata Herbal')
+@section('page-subtitle', 'Kelola sejarah, deskripsi, lokasi, dan informasi penting desa')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/andoherb-admin.css') }}">
@@ -13,11 +13,11 @@
 <!-- ======== HEADER HALAMAN ======== -->
 <div class="ad-page-head">
     <div>
-        <h2>Data Informasi Profil Desa - Ando Herb</h2>
-        <p>Kelola sejarah, deskripsi, lokasi, dan informasi penting Desa Wisata Herbal</p>
+        <h2>Data Profil Desa - Ando Herb</h2>
+        <p>Profil yang ditandai sebagai profil utama akan tampil di halaman pengunjung.</p>
     </div>
     <a href="{{ route('admin.profil.index', request()->except('edit')) }}#formProfil" class="ad-btn ad-btn-primary">
-        <i data-lucide="plus"></i> Tambah Informasi
+        <i data-lucide="plus"></i> Tambah Profil
     </a>
 </div>
 
@@ -45,11 +45,7 @@
 <!-- ======== FORM ======== -->
 <section class="ad-card" id="formProfil">
     <div class="ad-card-head">
-        <h3>{{ $editing ? 'Ubah Informasi Profil Desa' : 'Form Informasi Profil Desa' }}</h3>
-        <div class="ad-card-icons">
-            <i data-lucide="square-pen"></i>
-            <i data-lucide="plus"></i>
-        </div>
+        <h3>{{ $editing ? 'Ubah Profil Desa' : 'Form Profil Desa' }}</h3>
     </div>
 
     <form method="POST"
@@ -62,26 +58,26 @@
 
         <div class="ad-form-grid">
             <div class="ad-field ad-area-nama">
-                <label for="nama_desa">Nama Informasi</label>
+                <label for="nama_desa">Nama Desa</label>
                 <input type="text" id="nama_desa" name="nama_desa" maxlength="150" required
-                       placeholder="Contoh: Sejarah &amp; Asal-Usul Desa"
+                       placeholder="Contoh: Desa Wisata Herbal Kaliurang Asri"
                        value="{{ old('nama_desa', $editing?->nama_desa) }}">
             </div>
 
             <div class="ad-field ad-area-desk">
                 <label for="deskripsi_desa">Deskripsi</label>
-                <textarea id="deskripsi_desa" name="deskripsi_desa" rows="1" required
-                          placeholder="Tulis deskripsi singkat...">{{ old('deskripsi_desa', $editing?->deskripsi_desa) }}</textarea>
+                <textarea id="deskripsi_desa" name="deskripsi_desa" rows="3" required
+                          placeholder="Tulis deskripsi singkat desa wisata...">{{ old('deskripsi_desa', $editing?->deskripsi_desa) }}</textarea>
             </div>
 
             <div class="ad-field ad-area-informasi">
                 <label for="informasi_wisata">Informasi Wisata &amp; Fasilitas</label>
-                <textarea id="informasi_wisata" name="informasi_wisata" rows="2"
+                <textarea id="informasi_wisata" name="informasi_wisata" rows="3"
                           placeholder="Tur kebun, workshop jamu, fasilitas, tiket, dan paket wisata...">{{ old('informasi_wisata', $editing?->informasi_wisata) }}</textarea>
             </div>
 
             <div class="ad-field ad-area-foto">
-                <label>Upload Foto Informasi</label>
+                <label for="fotoInput">Foto Desa</label>
                 <label class="ad-upload" id="uploadZone" for="fotoInput">
                     <span class="ad-upload-preview" id="fotoPreview">
                         @if ($editing && $editing->foto)
@@ -91,8 +87,8 @@
                         @endif
                     </span>
                     <span class="ad-upload-text">
-                        <strong>Upload Foto Informasi</strong>
-                        <small>Klik atau seret foto di sini<br>(JPG/PNG, maks 2MB)</small>
+                        <strong>Klik atau seret foto di sini</strong>
+                        <small>JPG, PNG, atau WebP, maks 2 MB</small>
                     </span>
                 </label>
                 <input type="file" id="fotoInput" name="foto" accept="image/png,image/jpeg,image/webp" hidden>
@@ -153,7 +149,7 @@
 
             <div class="ad-field ad-area-visi">
                 <label for="visi_misi">Visi &amp; Misi</label>
-                <textarea id="visi_misi" name="visi_misi" rows="2"
+                <textarea id="visi_misi" name="visi_misi" rows="3"
                           placeholder="Tuliskan visi dan misi pengelolaan desa wisata">{{ old('visi_misi', $editing?->visi_misi) }}</textarea>
             </div>
 
@@ -176,7 +172,7 @@
 <!-- ======== TABEL ======== -->
 <section class="ad-card ad-card-table">
     <div class="ad-card-head">
-        <h3>Tabel Informasi Desa</h3>
+        <h3>Tabel Profil Desa</h3>
     </div>
 
     <div class="ad-table-wrap">
@@ -185,7 +181,7 @@
                 <tr>
                     <th>No</th>
                     <th>Foto</th>
-                    <th>Nama Informasi</th>
+                    <th>Nama Desa</th>
                     <th>Deskripsi</th>
                     <th>Lokasi</th>
                     <th>Jarak Tempuh</th>
@@ -229,7 +225,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="ad-empty">Belum ada data informasi desa.</td>
+                        <td colspan="7" class="ad-empty">Belum ada data profil desa.</td>
                     </tr>
                 @endforelse
             </tbody>
@@ -272,7 +268,7 @@
         if (!file) return;
 
         if (file.size > 2 * 1024 * 1024) {
-            alert('Ukuran foto maksimal 2MB.');
+            alert('Ukuran foto maksimal 2 MB.');
             fotoInput.value = '';
             return;
         }

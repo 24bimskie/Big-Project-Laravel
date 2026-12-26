@@ -20,7 +20,7 @@ class AppServiceProvider extends ServiceProvider
             // Bagikan profil utama dan galeri agar dapat dipakai oleh halaman publik.
             $view->with('profilUtama', ProfilDesa::where('is_utama', true)->first()
                 ?? ProfilDesa::latest()->first());
-            $view->with('galeris', Galeri::orderBy('urutan')->latest('id')->get());
+            $view->with('galeris', Galeri::orderBy('urutan')->latest('id')->take(8)->get());
         });
     }
 }

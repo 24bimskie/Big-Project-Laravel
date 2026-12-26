@@ -5,11 +5,19 @@ namespace App\Http\Controllers;
 use App\Models\Galeri;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Throwable;
 
 class GaleriController extends Controller
 {
+    // Batas kapasitas galeri dan ukuran foto (dalam KB) yang disepakati.
+    private const MAKS_FOTO = 8;
+
+    private const MAKS_KB = 1024;
+
     // Menampilkan daftar foto dan memuat data terpilih ke form edit.
     public function index(Request $request): View
     {
@@ -19,31 +27,48 @@ class GaleriController extends Controller
             ? Galeri::find($request->integer('edit'))
             : null;
 
-        return view('admin.galeri.index', compact('galeris', 'editing'));
+        return view('admin.galeri.index', [
+            'galeris' => $galeris,
+            'editing' => $editing,
+            'maksFoto' => self::MAKS_FOTO,
+            'maksKb' => self::MAKS_KB,
+            'penuh' => $galeris->count() >= self::MAKS_FOTO,
+        ]);
     }
 
     // Menambahkan foto baru setelah memeriksa batas jumlah dan validasi unggahan.
     public function store(Request $request): RedirectResponse
     {
-        // Batasi jumlah foto agar galeri tetap sesuai kapasitas yang disepakati.
-        if (Galeri::count() >= 8) {
-            return back()->withErrors([
-                'foto' => 'Galeri hanya dapat berisi maksimal 8 foto.',
-            ]);
-        }
-
         $validated = $request->validate([
             'judul' => ['required', 'string', 'max:150'],
             'keterangan' => ['nullable', 'string', 'max:255'],
             'urutan' => ['nullable', 'integer', 'min:0', 'max:255'],
-            'foto' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:1000'],
+            'foto' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.self::MAKS_KB],
         ]);
-
-        // Simpan foto di disk publik agar dapat ditampilkan pada halaman pengunjung.
-        $validated['foto'] = $request->file('foto')->store('galeri-desa', 'public');
         $validated['urutan'] = $request->integer('urutan');
+        $uploadedFoto = null;
 
-        Galeri::create($validated);
+        try {
+            DB::transaction(function () use ($request, &$validated, &$uploadedFoto) {
+                $existing = Galeri::query()->lockForUpdate()->orderBy('urutan')->orderBy('id')->get();
+
+                if ($existing->count() >= self::MAKS_FOTO) {
+                    throw ValidationException::withMessages([
+                        'foto' => 'Galeri hanya dapat berisi maksimal '.self::MAKS_FOTO.' foto.',
+                    ]);
+                }
+
+                $uploadedFoto = $request->file('foto')->store('galeri-desa', 'public');
+                $validated['foto'] = $uploadedFoto;
+
+                $this->insertWithUniqueOrder($existing, $validated);
+            });
+        } catch (Throwable $exception) {
+            if (isset($uploadedFoto)) {
+                Storage::disk('public')->delete($uploadedFoto);
+            }
+            throw $exception;
+        }
 
         return redirect()
             ->route('admin.galeri.index')
@@ -57,20 +82,44 @@ class GaleriController extends Controller
             'judul' => ['required', 'string', 'max:150'],
             'keterangan' => ['nullable', 'string', 'max:255'],
             'urutan' => ['nullable', 'integer', 'min:0', 'max:255'],
-            'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:1000'],
+            'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.self::MAKS_KB],
         ]);
-
-        if ($request->hasFile('foto')) {
-            if ($galeri->foto && Storage::disk('public')->exists($galeri->foto)) {
-                // Ganti foto lama hanya jika pengelola mengunggah foto pengganti.
-                Storage::disk('public')->delete($galeri->foto);
-            }
-
-            $validated['foto'] = $request->file('foto')->store('galeri-desa', 'public');
-        }
-
         $validated['urutan'] = $request->integer('urutan');
-        $galeri->update($validated);
+        $uploadedFoto = null;
+        $oldFoto = $galeri->foto;
+
+        try {
+            DB::transaction(function () use ($request, &$validated, $galeri, &$uploadedFoto) {
+                $existing = Galeri::query()->lockForUpdate()->orderBy('urutan')->orderBy('id')->get();
+
+                if ($request->hasFile('foto')) {
+                    $uploadedFoto = $request->file('foto')->store('galeri-desa', 'public');
+                    $validated['foto'] = $uploadedFoto;
+                }
+
+                $galeri->update($validated);
+                $wanted = $validated['urutan'];
+                $others = $existing->where('id', '!=', $galeri->id)->sortBy([
+                    ['urutan', 'asc'],
+                    ['id', 'asc'],
+                ]);
+                $others = $others->values();
+                $position = min($wanted, $others->count());
+                $ordered = $others->slice(0, $position)
+                    ->push($galeri)
+                    ->concat($others->slice($position));
+                $this->assignOrdersInSequence($ordered);
+            });
+
+            if ($uploadedFoto && $oldFoto && Storage::disk('public')->exists($oldFoto)) {
+                Storage::disk('public')->delete($oldFoto);
+            }
+        } catch (Throwable $exception) {
+            if ($uploadedFoto) {
+                Storage::disk('public')->delete($uploadedFoto);
+            }
+            throw $exception;
+        }
 
         return redirect()
             ->route('admin.galeri.index')
@@ -80,15 +129,56 @@ class GaleriController extends Controller
     // Menghapus data galeri sekaligus file foto yang tersimpan.
     public function destroy(Galeri $galeri): RedirectResponse
     {
-        if ($galeri->foto && Storage::disk('public')->exists($galeri->foto)) {
-            // Hapus file fisik agar tidak tertinggal setelah data galeri dihapus.
-            Storage::disk('public')->delete($galeri->foto);
-        }
+        $foto = $galeri->foto;
 
-        $galeri->delete();
+        DB::transaction(function () use ($galeri) {
+            Galeri::query()->lockForUpdate()->get();
+            $galeri->delete();
+            $remaining = Galeri::query()->lockForUpdate()->orderBy('urutan')->orderBy('id')->get();
+            $this->normalizeOrders($remaining);
+        });
+
+        if ($foto && Storage::disk('public')->exists($foto)) {
+            Storage::disk('public')->delete($foto);
+        }
 
         return redirect()
             ->route('admin.galeri.index')
             ->with('success', 'Foto galeri berhasil dihapus.');
+    }
+
+    private function insertWithUniqueOrder($existing, array &$validated): void
+    {
+        $wanted = $validated['urutan'];
+        $this->normalizeOrders($existing);
+
+        $position = min($wanted, $existing->count());
+        $items = $existing->values();
+        $newItem = Galeri::create(array_merge($validated, ['urutan' => $position]));
+        $ordered = $items->slice(0, $position)
+            ->push($newItem)
+            ->concat($items->slice($position));
+        $this->assignOrdersInSequence($ordered);
+    }
+
+    private function normalizeOrders($items): void
+    {
+        $items = $items->sortBy([
+            ['urutan', 'asc'],
+            ['id', 'asc'],
+        ]);
+
+        $this->assignOrdersInSequence($items);
+    }
+
+    private function assignOrdersInSequence($items): void
+    {
+        $used = 0;
+        foreach ($items as $item) {
+            if ($item->urutan !== $used) {
+                $item->update(['urutan' => $used]);
+            }
+            $used++;
+        }
     }
 }

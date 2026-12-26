@@ -86,6 +86,19 @@ Route::get('/profil-desa', function () {
     ]);
 })->name('pengunjung.profil');
 
+Route::get('/galeri-desa', function () {
+    $profilUtama = ProfilDesa::where('is_utama', true)->first()
+        ?? ProfilDesa::latest()->first();
+
+    return view('home.index', [
+        'activeTab' => 'galeri',
+        'profils' => $profilUtama ? collect([$profilUtama]) : collect(),
+        'tanamans' => Tanaman::latest()->take(6)->get(),
+        'reseps' => Resep::with('tanaman')->latest()->take(3)->get(),
+        'totalTanaman' => Tanaman::count(),
+        'totalResep' => Resep::count(),
+    ]);
+})->name('pengunjung.galeri');
 
 Route::get('/tanaman-obat', function (Request $request) {
     $query = Tanaman::with('reseps')->latest();

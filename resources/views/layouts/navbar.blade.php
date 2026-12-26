@@ -6,7 +6,7 @@
             </span>
             <span class="logo-text-group">
                 <span class="logo-title">andoherb</span>
-                <span class="logo-subtitle">Sistem Informasi Edukasi Tanaman Obat</span>
+                <span class="logo-subtitle">Sistem Informasi {{ $profilUtama?->nama_desa ?? 'Desa Wisata Herbal' }}</span>
             </span>
         </a>
 
@@ -16,21 +16,15 @@
             <a href="{{ route('pengunjung.tanaman') }}" class="nav-link-item {{ ($activeTab ?? '') === 'tanaman' ? 'active' : '' }}">Tanaman Obat</a>
             <a href="{{ route('pengunjung.resep') }}" class="nav-link-item {{ ($activeTab ?? '') === 'resep' ? 'active' : '' }}">Resep Herbal</a>
             <a href="{{ route('pengunjung.dana') }}" class="nav-link-item {{ ($activeTab ?? '') === 'dana' ? 'active' : '' }}">Dana Desa</a>
+            <a href="{{ route('pengunjung.galeri') }}" class="nav-link-item {{ ($activeTab ?? '') === 'galeri' ? 'active' : '' }}">Galeri Desa</a>
         </nav>
 
         <div class="navbar-actions">
             @auth
                 <a href="{{ route('admin.dashboard') }}" class="btn-outline-forest">
                     <i data-lucide="shield-check"></i>
-                    <span>Dashboard Admin</span>
+                    <span>Dashboard Pengelola</span>
                 </a>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="btn-outline-forest">
-                        <i data-lucide="log-out"></i>
-                        <span>Keluar</span>
-                    </button>
-                </form>
             @else
                 <a href="{{ route('login') }}" class="btn-outline-forest">
                     <i data-lucide="shield-check"></i>
