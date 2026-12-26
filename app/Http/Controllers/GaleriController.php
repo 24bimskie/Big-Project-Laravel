@@ -10,6 +10,10 @@ use Illuminate\View\View;
 
 class GaleriController extends Controller
 {
+    // Batas kapasitas galeri dan ukuran foto (dalam KB) yang disepakati.
+    private const MAKS_FOTO = 8;
+    private const MAKS_KB = 1024;
+
     // Menampilkan daftar foto dan memuat data terpilih ke form edit.
     public function index(Request $request): View
     {
@@ -19,16 +23,22 @@ class GaleriController extends Controller
             ? Galeri::find($request->integer('edit'))
             : null;
 
-        return view('admin.galeri.index', compact('galeris', 'editing'));
+        return view('admin.galeri.index', [
+            'galeris' => $galeris,
+            'editing' => $editing,
+            'maksFoto' => self::MAKS_FOTO,
+            'maksKb' => self::MAKS_KB,
+            'penuh' => $galeris->count() >= self::MAKS_FOTO,
+        ]);
     }
 
     // Menambahkan foto baru setelah memeriksa batas jumlah dan validasi unggahan.
     public function store(Request $request): RedirectResponse
     {
         // Batasi jumlah foto agar galeri tetap sesuai kapasitas yang disepakati.
-        if (Galeri::count() >= 8) {
+        if (Galeri::count() >= self::MAKS_FOTO) {
             return back()->withErrors([
-                'foto' => 'Galeri hanya dapat berisi maksimal 8 foto.',
+                'foto' => 'Galeri hanya dapat berisi maksimal '.self::MAKS_FOTO.' foto.',
             ]);
         }
 
@@ -36,7 +46,7 @@ class GaleriController extends Controller
             'judul' => ['required', 'string', 'max:150'],
             'keterangan' => ['nullable', 'string', 'max:255'],
             'urutan' => ['nullable', 'integer', 'min:0', 'max:255'],
-            'foto' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:1000'],
+            'foto' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.self::MAKS_KB],
         ]);
 
         // Simpan foto di disk publik agar dapat ditampilkan pada halaman pengunjung.
@@ -57,7 +67,7 @@ class GaleriController extends Controller
             'judul' => ['required', 'string', 'max:150'],
             'keterangan' => ['nullable', 'string', 'max:255'],
             'urutan' => ['nullable', 'integer', 'min:0', 'max:255'],
-            'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:1000'],
+            'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.self::MAKS_KB],
         ]);
 
         if ($request->hasFile('foto')) {

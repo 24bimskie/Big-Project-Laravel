@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\ProfilDesa;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
@@ -41,37 +42,23 @@ class ProfilDesaController extends Controller
     // Memvalidasi dan menyimpan profil baru beserta foto jika diunggah.
     public function store(Request $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'nama_desa' => ['required', 'string', 'max:150'],
-            'deskripsi_desa' => ['required', 'string'],
-            'alamat' => ['required', 'string', 'max:255'],
-            'jarak_tempuh' => ['required', 'string', 'max:150'],
-            'informasi_wisata' => ['nullable', 'string'],
-            'jam_operasional' => ['nullable', 'string', 'max:150'],
-            'maps_url' => ['nullable', 'url', 'max:2048'],
-            'nomor_telepon' => ['nullable', 'string', 'max:30'],
-            'email' => ['nullable', 'email', 'max:150'],
-            'luas_wilayah' => ['nullable', 'string', 'max:100'],
-            'jumlah_penduduk' => ['nullable', 'integer', 'min:0'],
-            'visi_misi' => ['nullable', 'string'],
-            'is_utama' => ['nullable', 'boolean'],
-            'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
-        ]);
-        $validated['is_utama'] = $request->boolean('is_utama');
+        $validated = $this->validatedData($request);
 
         if ($request->hasFile('foto')) {
             $validated['foto'] = $request->file('foto')->store('profil-desa', 'public');
         }
 
-        $hasPrimary = ProfilDesa::where('is_utama', true)->exists();
+        DB::transaction(function () use ($validated) {
+            $hasPrimary = ProfilDesa::where('is_utama', true)->exists();
 
-        // Profil pertama otomatis menjadi utama agar halaman publik selalu memiliki profil pilihan.
-        if ($validated['is_utama'] || ! $hasPrimary) {
-            ProfilDesa::query()->update(['is_utama' => false]);
-            $validated['is_utama'] = true;
-        }
+            // Profil pertama otomatis menjadi utama agar halaman publik selalu memiliki profil pilihan.
+            if ($validated['is_utama'] || ! $hasPrimary) {
+                ProfilDesa::query()->update(['is_utama' => false]);
+                $validated['is_utama'] = true;
+            }
 
-        ProfilDesa::create($validated);
+            ProfilDesa::create($validated);
+        });
 
         return redirect()
             ->route('admin.profil.index')
@@ -93,23 +80,7 @@ class ProfilDesaController extends Controller
     // Memperbarui data profil dan mengganti foto jika ada unggahan baru.
     public function update(Request $request, ProfilDesa $profil): RedirectResponse
     {
-        $validated = $request->validate([
-            'nama_desa' => ['required', 'string', 'max:150'],
-            'deskripsi_desa' => ['required', 'string'],
-            'alamat' => ['required', 'string', 'max:255'],
-            'jarak_tempuh' => ['required', 'string', 'max:150'],
-            'informasi_wisata' => ['nullable', 'string'],
-            'jam_operasional' => ['nullable', 'string', 'max:150'],
-            'maps_url' => ['nullable', 'url', 'max:2048'],
-            'nomor_telepon' => ['nullable', 'string', 'max:30'],
-            'email' => ['nullable', 'email', 'max:150'],
-            'luas_wilayah' => ['nullable', 'string', 'max:100'],
-            'jumlah_penduduk' => ['nullable', 'integer', 'min:0'],
-            'visi_misi' => ['nullable', 'string'],
-            'is_utama' => ['nullable', 'boolean'],
-            'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
-        ]);
-        $validated['is_utama'] = $request->boolean('is_utama');
+        $validated = $this->validatedData($request);
 
         // Profil utama harus tetap tersedia; jadikan profil lain sebagai utama terlebih dahulu.
         if ($profil->is_utama && ! $validated['is_utama']) {
@@ -126,11 +97,13 @@ class ProfilDesaController extends Controller
             $validated['foto'] = $request->file('foto')->store('profil-desa', 'public');
         }
 
-        if ($validated['is_utama']) {
-            ProfilDesa::query()->where('id', '!=', $profil->id)->update(['is_utama' => false]);
-        }
+        DB::transaction(function () use ($validated, $profil) {
+            if ($validated['is_utama']) {
+                ProfilDesa::query()->where('id', '!=', $profil->id)->update(['is_utama' => false]);
+            }
 
-        $profil->update($validated);
+            $profil->update($validated);
+        });
 
         return redirect()
             ->route('admin.profil.index')
@@ -157,5 +130,31 @@ class ProfilDesaController extends Controller
         return redirect()
             ->route('admin.profil.index')
             ->with('success', 'Data profil desa wisata berhasil dihapus.');
+    }
+
+    // Aturan validasi yang sama dipakai oleh store dan update.
+    private function validatedData(Request $request): array
+    {
+        $validated = $request->validate([
+            'nama_desa' => ['required', 'string', 'max:150'],
+            'deskripsi_desa' => ['required', 'string'],
+            'alamat' => ['required', 'string', 'max:255'],
+            'jarak_tempuh' => ['required', 'string', 'max:150'],
+            'informasi_wisata' => ['nullable', 'string'],
+            'jam_operasional' => ['nullable', 'string', 'max:150'],
+            // Hanya tautan http/https agar aman dipakai langsung pada atribut href.
+            'maps_url' => ['nullable', 'url:http,https', 'max:2048'],
+            'nomor_telepon' => ['nullable', 'string', 'max:30'],
+            'email' => ['nullable', 'email', 'max:150'],
+            'luas_wilayah' => ['nullable', 'string', 'max:100'],
+            'jumlah_penduduk' => ['nullable', 'integer', 'min:0'],
+            'visi_misi' => ['nullable', 'string'],
+            'is_utama' => ['nullable', 'boolean'],
+            'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+        ]);
+
+        $validated['is_utama'] = $request->boolean('is_utama');
+
+        return $validated;
     }
 }
