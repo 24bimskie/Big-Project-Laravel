@@ -6,7 +6,7 @@
             </span>
             <span class="logo-text-group">
                 <span class="logo-title">andoherb</span>
-                <span class="logo-subtitle">Sistem Informasi Desa Andongrejo</span>
+                <span class="logo-subtitle">Sistem Informasi {{ $profilUtama?->nama_desa ?? 'Desa Wisata Herbal' }}</span>
             </span>
         </a>
 
@@ -16,6 +16,7 @@
             <a href="{{ route('pengunjung.tanaman') }}" class="nav-link-item {{ ($activeTab ?? '') === 'tanaman' ? 'active' : '' }}">Tanaman Obat</a>
             <a href="{{ route('pengunjung.resep') }}" class="nav-link-item {{ ($activeTab ?? '') === 'resep' ? 'active' : '' }}">Resep Herbal</a>
             <a href="{{ route('pengunjung.dana') }}" class="nav-link-item {{ ($activeTab ?? '') === 'dana' ? 'active' : '' }}">Dana Desa</a>
+            <a href="{{ route('pengunjung.galeri') }}" class="nav-link-item {{ ($activeTab ?? '') === 'galeri' ? 'active' : '' }}">Galeri Desa</a>
         </nav>
 
         <div class="navbar-actions">

@@ -4,11 +4,15 @@
 
 @section('content')
 
+@php
+    $namaDesaPublik = $profilUtama?->nama_desa ?? 'Desa Wisata Herbal';
+@endphp
+
 @if (($activeTab ?? 'home') === 'home')
     <!-- HERO SECTION -->
     <section class="hero-section">
         <div class="hero-bg">
-            <img src="{{ asset('images/default/HeroBg.jpeg') }}" alt="Kebun Edukasi Tanaman Obat Desa Wisata Andongrejo">
+            <img src="{{ asset('images/default/HeroBg.jpeg') }}" alt="Kebun Edukasi Tanaman Obat {{ $namaDesaPublik }}">
             <div class="hero-overlay"></div>
         </div>
 
@@ -18,7 +22,7 @@
                     <i data-lucide="leaf"></i>
                     Agrowisata &amp; Konservasi Biofarmaka
                 </span>
-                <h1 class="hero-title">Jelajahi Desa Wisata Andongrejo</h1>
+                <h1 class="hero-title">Jelajahi {{ $namaDesaPublik }}</h1>
                 <p class="hero-subtitle">
                     Wisata edukasi tanaman herbal, pelestarian tanaman obat, dan pengembangan jamu tradisional berbasis potensi lokal.
                 </p>
@@ -62,7 +66,7 @@
             <div class="section-header-row">
                 <div>
                     <span class="section-eyebrow">Tentang Kami</span>
-                    <h2 class="section-heading">Profil &amp; Sejarah Desa Andongrejo</h2>
+                    <h2 class="section-heading">Profil &amp; Sejarah {{ $namaDesaPublik }}</h2>
                 </div>
                 <a href="{{ route('pengunjung.profil') }}" class="link-arrow-forest">
                     <span>Lihat Profil Selengkapnya</span>
@@ -123,7 +127,7 @@
                             <i data-lucide="map-pin"></i>
                             <div>
                                 <span class="info-tile-label">Alamat Lengkap</span>
-                                <p class="info-tile-value">{{ $utama->alamat ?? 'Andongrejo, Kec. Tempurejo, Kabupaten Jember, Jawa Timur 68173' }}</p>
+                                <p class="info-tile-value">{{ $utama->alamat ?? 'Alamat desa belum dilengkapi' }}</p>
                                 @if ($utama && $utama->maps_url)
                                     <a href="{{ $utama->maps_url }}" target="_blank" rel="noopener" class="link-arrow-forest">
                                         <span>Buka di Google Maps</span>
@@ -155,7 +159,7 @@
                     <div class="location-banner-card" style="background-image: linear-gradient(to top, rgba(15,36,25,0.88), rgba(22,51,36,0.35)), url('{{ $utama ? $utama->foto_url : asset('images/default/KebunHerbal.jpeg') }}');">
                         <span class="coord-pill">
                             <i data-lucide="navigation-2"></i>
-                            Desa Wisata Andongrejo
+                            {{ $namaDesaPublik }}
                         </span>
                         <div>
                             <h3 class="location-banner-title">Rute Wisatawan &amp; Rombongan</h3>
@@ -172,7 +176,7 @@
         <div class="container-app">
             <div class="section-header-center">
                 <span class="section-eyebrow">Dokumentasi Kegiatan</span>
-                <h2 class="section-heading">Galeri Desa Andongrejo</h2>
+                <h2 class="section-heading">Galeri {{ $namaDesaPublik }}</h2>
                 <p class="section-desc">Suasana kebun biofarmaka, praktik panen rimpang, dan lokakarya pengolahan jamu tradisional bersama warga desa.</p>
             </div>
 
@@ -210,8 +214,8 @@
         <div class="container-app">
             <div class="page-intro-header">
                 <span class="section-eyebrow">Profil Wilayah &amp; Sejarah</span>
-                <h1 class="page-main-title">{{ $profilUtama?->nama_desa ?? 'Profil Desa Andongrejo' }}</h1>
-                <p class="section-desc">Kenali potensi desa Andongrejo, termasuk informasi wilayah, akses, fasilitas, dan jam kunjungan.</p>
+                <h1 class="page-main-title">{{ $namaDesaPublik }}</h1>
+                <p class="section-desc">Kenali potensi {{ $namaDesaPublik }}, termasuk informasi wilayah, akses, fasilitas, dan jam kunjungan.</p>
             </div>
 
             @if ($profils->isEmpty())
@@ -334,8 +338,46 @@
         <div class="container-app">
             <div class="section-header-center">
                 <span class="section-eyebrow">Dokumentasi Desa</span>
-                <h2 class="section-heading">Galeri Desa Andongrejo</h2>
+                <h2 class="section-heading">Galeri {{ $namaDesaPublik }}</h2>
                 <p class="section-desc">Suasana kebun biofarmaka, kegiatan edukasi, dan pengelolaan tanaman obat.</p>
+            </div>
+
+            <div class="gallery-grid">
+                @forelse ($galeris as $galeri)
+                    <div class="gallery-card">
+                        <button type="button" class="gallery-image-button"
+                                onclick="openGalleryImage(this)"
+                                data-image="{{ $galeri->foto_url }}"
+                                data-title="{{ $galeri->judul }}"
+                                data-caption="{{ $galeri->keterangan }}"
+                                aria-label="Perbesar foto: {{ $galeri->judul }}">
+                            <img src="{{ $galeri->foto_url }}" alt="{{ $galeri->judul }}">
+                        </button>
+                        <div class="gallery-caption">
+                            <h4>{{ $galeri->judul }}</h4>
+                            @if ($galeri->keterangan)
+                                <span>{{ $galeri->keterangan }}</span>
+                            @endif
+                        </div>
+                    </div>
+                @empty
+                    <div class="empty-state-card gallery-empty-state">
+                        <p class="empty-state-title">Galeri desa sedang disiapkan</p>
+                        <p class="empty-state-sub">Foto suasana dan kegiatan desa akan ditampilkan di sini setelah tersedia.</p>
+                    </div>
+                @endforelse
+            </div>
+        </div>
+    </section>
+
+@elseif ($activeTab === 'galeri')
+    <!-- HALAMAN GALERI DESA -->
+    <section class="section-sage-tinted">
+        <div class="container-app">
+            <div class="page-intro-header">
+                <span class="section-eyebrow">Dokumentasi Desa</span>
+                <h1 class="page-main-title">Galeri {{ $namaDesaPublik }}</h1>
+                <p class="section-desc">Lihat suasana kebun, kegiatan edukasi, dan dokumentasi pengelolaan tanaman obat.</p>
             </div>
 
             <div class="gallery-grid">
@@ -445,7 +487,7 @@
             <div class="page-intro-header">
                 <span class="section-eyebrow">Racikan Tradisional</span>
                 <h1 class="page-main-title">Katalog Resep &amp; Olahan Herbal</h1>
-                <p class="section-desc">Panduan meracik olahan herbal khas desa Andongrejo lengkap dengan bahan utama, langkah pembuatan, dan informasi keamanan penggunaan.</p>
+                <p class="section-desc">Panduan meracik olahan herbal khas {{ $namaDesaPublik }} lengkap dengan bahan utama, langkah pembuatan, dan informasi keamanan penggunaan.</p>
             </div>
 
             <form action="{{ route('pengunjung.resep') }}" method="GET" class="visitor-resep-search">

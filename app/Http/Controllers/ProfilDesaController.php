@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use Throwable;
 
 class ProfilDesaController extends Controller
 {
@@ -43,22 +44,32 @@ class ProfilDesaController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $this->validatedData($request);
+        $uploadedFoto = null;
 
-        if ($request->hasFile('foto')) {
-            $validated['foto'] = $request->file('foto')->store('profil-desa', 'public');
-        }
-
-        DB::transaction(function () use ($validated) {
-            $hasPrimary = ProfilDesa::where('is_utama', true)->exists();
-
-            // Profil pertama otomatis menjadi utama agar halaman publik selalu memiliki profil pilihan.
-            if ($validated['is_utama'] || ! $hasPrimary) {
-                ProfilDesa::query()->update(['is_utama' => false]);
-                $validated['is_utama'] = true;
+        try {
+            if ($request->hasFile('foto')) {
+                $uploadedFoto = $request->file('foto')->store('profil-desa', 'public');
+                $validated['foto'] = $uploadedFoto;
             }
 
-            ProfilDesa::create($validated);
-        });
+            DB::transaction(function () use (&$validated) {
+                // Mengunci seluruh baris profil mencegah pergantian profil utama ganda.
+                $profiles = ProfilDesa::query()->lockForUpdate()->get();
+                $hasPrimary = $profiles->contains(fn (ProfilDesa $profil) => $profil->is_utama);
+
+                if ($validated['is_utama'] || ! $hasPrimary) {
+                    ProfilDesa::query()->update(['is_utama' => false]);
+                    $validated['is_utama'] = true;
+                }
+
+                ProfilDesa::create($validated);
+            });
+        } catch (Throwable $exception) {
+            if ($uploadedFoto) {
+                Storage::disk('public')->delete($uploadedFoto);
+            }
+            throw $exception;
+        }
 
         return redirect()
             ->route('admin.profil.index')
@@ -81,6 +92,8 @@ class ProfilDesaController extends Controller
     public function update(Request $request, ProfilDesa $profil): RedirectResponse
     {
         $validated = $this->validatedData($request);
+        $uploadedFoto = null;
+        $oldFoto = $profil->foto;
 
         // Profil utama harus tetap tersedia; jadikan profil lain sebagai utama terlebih dahulu.
         if ($profil->is_utama && ! $validated['is_utama']) {
@@ -89,21 +102,31 @@ class ProfilDesaController extends Controller
                 ->withErrors(['is_utama' => 'Profil utama tidak boleh dinonaktifkan. Jadikan profil lain sebagai profil utama terlebih dahulu.']);
         }
 
-        if ($request->hasFile('foto')) {
-            if ($profil->foto && Storage::disk('public')->exists($profil->foto)) {
-                // Hapus foto lama agar tidak meninggalkan file yang sudah tidak dipakai.
-                Storage::disk('public')->delete($profil->foto);
+        try {
+            if ($request->hasFile('foto')) {
+                $uploadedFoto = $request->file('foto')->store('profil-desa', 'public');
+                $validated['foto'] = $uploadedFoto;
             }
-            $validated['foto'] = $request->file('foto')->store('profil-desa', 'public');
+
+            DB::transaction(function () use ($validated, $profil) {
+                ProfilDesa::query()->lockForUpdate()->get();
+
+                if ($validated['is_utama']) {
+                    ProfilDesa::query()->where('id', '!=', $profil->id)->update(['is_utama' => false]);
+                }
+
+                $profil->update($validated);
+            });
+
+            if ($uploadedFoto && $oldFoto && Storage::disk('public')->exists($oldFoto)) {
+                Storage::disk('public')->delete($oldFoto);
+            }
+        } catch (Throwable $exception) {
+            if ($uploadedFoto) {
+                Storage::disk('public')->delete($uploadedFoto);
+            }
+            throw $exception;
         }
-
-        DB::transaction(function () use ($validated, $profil) {
-            if ($validated['is_utama']) {
-                ProfilDesa::query()->where('id', '!=', $profil->id)->update(['is_utama' => false]);
-            }
-
-            $profil->update($validated);
-        });
 
         return redirect()
             ->route('admin.profil.index')
@@ -120,12 +143,16 @@ class ProfilDesaController extends Controller
             ]);
         }
 
-        if ($profil->foto && Storage::disk('public')->exists($profil->foto)) {
-            // Bersihkan file foto sebelum menghapus data profil.
-            Storage::disk('public')->delete($profil->foto);
-        }
+        $foto = $profil->foto;
 
-        $profil->delete();
+        DB::transaction(function () use ($profil) {
+            ProfilDesa::query()->lockForUpdate()->get();
+            $profil->delete();
+        });
+
+        if ($foto && Storage::disk('public')->exists($foto)) {
+            Storage::disk('public')->delete($foto);
+        }
 
         return redirect()
             ->route('admin.profil.index')

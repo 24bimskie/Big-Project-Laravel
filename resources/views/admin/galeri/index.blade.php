@@ -78,6 +78,7 @@
                         <img src="{{ $editing->foto_url }}" alt="{{ $editing->judul }}" class="ad-thumb" style="margin-bottom:10px;">
                         <small>Biarkan kosong jika foto tidak ingin diganti.</small>
                     @endif
+                    <img id="fotoPreviewBaru" src="" alt="Preview foto baru" class="ad-thumb" style="display:none; margin-bottom:10px;">
                     <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp"
                            {{ $editing ? '' : 'required' }}>
                 </div>
@@ -142,6 +143,17 @@
             if (file && file.size > batasByte) {
                 alert('Ukuran foto maksimal {{ $maksKb / 1024 }} MB.');
                 inputFoto.value = '';
+                return;
+            }
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const preview = document.getElementById('fotoPreviewBaru');
+                    preview.src = event.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
             }
         });
     }
