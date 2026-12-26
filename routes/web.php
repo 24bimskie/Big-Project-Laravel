@@ -1,3 +1,4 @@
+
 <?php
 
 use App\Http\Controllers\ProfilDesaController;
@@ -22,20 +23,39 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 | Halaman Pengunjung (Read-Only)
 |--------------------------------------------------------------------------
 */
+
 Route::get('/', function () {
     $profil = ProfilDesa::where('is_utama', true)->first() ?? ProfilDesa::latest()->first();
     $profilsUtama = $profil ? collect([$profil]) : collect();
     $totalTanaman = Tanaman::count();
     $totalResep = Resep::count();
 
-    // Format ringkas: 42800000 -> "Rp 42.8 Jt", 1500000000 -> "Rp 1.5 M"
-    $totalPemasukan = (float) TransaksiDana::where('jenis_transaksi', 'pemasukan')->sum('jumlah_dana');
+    $totalPemasukan = (float) TransaksiDana::where(
+        'jenis_transaksi',
+        'pemasukan'
+    )->sum('jumlah_dana');
+
     if ($totalPemasukan >= 1000000000) {
-        $danaRingkas = 'Rp ' . number_format($totalPemasukan / 1000000000, 1, '.', '') . ' M';
+        $danaRingkas = 'Rp ' . number_format(
+            $totalPemasukan / 1000000000,
+            1,
+            '.',
+            ''
+        ) . ' M';
     } elseif ($totalPemasukan >= 1000000) {
-        $danaRingkas = 'Rp ' . number_format($totalPemasukan / 1000000, 1, '.', '') . ' Jt';
+        $danaRingkas = 'Rp ' . number_format(
+            $totalPemasukan / 1000000,
+            1,
+            '.',
+            ''
+        ) . ' Jt';
     } else {
-        $danaRingkas = 'Rp ' . number_format($totalPemasukan, 0, ',', '.');
+        $danaRingkas = 'Rp ' . number_format(
+            $totalPemasukan,
+            0,
+            ',',
+            '.'
+        );
     }
 
     return view('home.index', [
@@ -45,8 +65,8 @@ Route::get('/', function () {
         'tanamans'     => Tanaman::latest()->take(6)->get(),
         'reseps'       => Resep::with('tanaman')->latest()->take(3)->get(),
         'totalTanaman' => $totalTanaman,
-        'totalResep'   => $totalResep,
-        'danaRingkas'  => $danaRingkas,
+        'totalResep' => $totalResep,
+        'danaRingkas' => $danaRingkas,
     ]);
 })->name('home');
 
@@ -85,6 +105,7 @@ Route::get('/tanaman-obat', function (Request $request) {
 
     if ($request->filled('q')) {
         $search = $request->string('q')->toString();
+
         $query->where(function ($q) use ($search) {
             $q->where('nama_tanaman', 'like', "%{$search}%")
                 ->orWhere('nama_ilmiah', 'like', "%{$search}%")
@@ -93,7 +114,10 @@ Route::get('/tanaman-obat', function (Request $request) {
     }
 
     if ($request->filled('kategori')) {
-        $query->where('kategori', $request->string('kategori')->toString());
+        $query->where(
+            'kategori',
+            $request->string('kategori')->toString()
+        );
     }
 
     return view('home.index', [
@@ -108,6 +132,7 @@ Route::get('/tanaman-obat', function (Request $request) {
     ]);
 })->name('pengunjung.tanaman');
 
+
 Route::get('/resep-herbal', function (Request $request) {
     $query = Resep::with('tanaman')->latest();
 
@@ -117,7 +142,11 @@ Route::get('/resep-herbal', function (Request $request) {
         $query->where(function ($q) use ($search) {
             $q->where('nama_resep', 'like', "%{$search}%")
                 ->orWhereHas('tanaman', function ($tanaman) use ($search) {
-                    $tanaman->where('nama_tanaman', 'like', "%{$search}%");
+                    $tanaman->where(
+                        'nama_tanaman',
+                        'like',
+                        "%{$search}%"
+                    );
                 });
         });
     }
@@ -133,57 +162,125 @@ Route::get('/resep-herbal', function (Request $request) {
     ]);
 })->name('pengunjung.resep');
 
+
+/*
+|--------------------------------------------------------------------------
+| Halaman Publik Dana Desa
+|--------------------------------------------------------------------------
+*/
+
 Route::get('/dana-desa', function (Request $request) {
-    $query = TransaksiDana::orderByDesc('tanggal_transaksi')->orderByDesc('id');
+
+    // Mengambil transaksi berdasarkan filter
+    $query = TransaksiDana::query()
+        ->orderByDesc('tanggal_transaksi')
+        ->orderByDesc('id');
 
     if ($request->filled('bulan')) {
-        $query->whereMonth('tanggal_transaksi', (int) $request->input('bulan'));
+        $query->whereMonth(
+            'tanggal_transaksi',
+            (int) $request->input('bulan')
+        );
     }
 
     if ($request->filled('tahun')) {
-        $query->whereYear('tanggal_transaksi', (int) $request->input('tahun'));
+        $query->whereYear(
+            'tanggal_transaksi',
+            (int) $request->input('tahun')
+        );
     }
 
-    $totalPemasukan = (float) TransaksiDana::where('jenis_transaksi', 'pemasukan')->sum('jumlah_dana');
-    $totalPengeluaran = (float) TransaksiDana::where('jenis_transaksi', 'pengeluaran')->sum('jumlah_dana');
+    // Daftar tahun tersedia dari database
+    $availableYears = TransaksiDana::query()
+        ->selectRaw('YEAR(tanggal_transaksi) as tahun')
+        ->distinct()
+        ->orderByDesc('tahun')
+        ->pluck('tahun');
+
+    $availableYears = $availableYears
+        ->push((int) date('Y'))
+        ->unique()
+        ->sortDesc()
+        ->values();
+
+    // Total pemasukan dan pengeluaran sesuai filter
+    $totalPemasukan = (float) (clone $query)
+        ->where('jenis_transaksi', 'pemasukan')
+        ->sum('jumlah_dana');
+
+    $totalPengeluaran = (float) (clone $query)
+        ->where('jenis_transaksi', 'pengeluaran')
+        ->sum('jumlah_dana');
+
     $saldoAkhir = $totalPemasukan - $totalPengeluaran;
 
-    $labels = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    // Tahun untuk grafik
+    $chartYear = $request->filled('tahun')
+        ? (int) $request->input('tahun')
+        : (int) date('Y');
+
+    // Data grafik bulanan
+    $labels = [
+        'Jan', 'Feb', 'Mar', 'Apr',
+        'Mei', 'Jun', 'Jul', 'Agu',
+        'Sep', 'Okt', 'Nov', 'Des'
+    ];
+
     $masukBulanan = array_fill(0, 12, 0.0);
     $keluarBulanan = array_fill(0, 12, 0.0);
 
-    foreach (TransaksiDana::all() as $row) {
+    $transaksiGrafik = TransaksiDana::whereYear(
+        'tanggal_transaksi',
+        $chartYear
+    )->get();
+
+    foreach ($transaksiGrafik as $row) {
+
         $idx = (int) $row->tanggal_transaksi->format('n') - 1;
-        if ($idx >= 0 && $idx < 12) {
-            $juta = round(((float) $row->jumlah_dana) / 1000000, 2);
-            if ($row->jenis_transaksi === 'pemasukan') {
-                $masukBulanan[$idx] += $juta;
-            } else {
-                $keluarBulanan[$idx] += $juta;
-            }
+
+        $juta = round(
+            ((float) $row->jumlah_dana) / 1000000,
+            2
+        );
+
+        if ($row->jenis_transaksi === 'pemasukan') {
+            $masukBulanan[$idx] += $juta;
+        } else {
+            $keluarBulanan[$idx] += $juta;
         }
     }
 
     return view('home.index', [
         'activeTab' => 'dana',
+
         'profils' => ProfilDesa::latest()->get(),
         'tanamans' => Tanaman::latest()->take(6)->get(),
         'reseps' => Resep::with('tanaman')->latest()->take(3)->get(),
+
         'totalTanaman' => Tanaman::count(),
         'totalResep' => Resep::count(),
+
         'transaksis' => $query->get(),
+
         'totalPemasukan' => $totalPemasukan,
         'totalPengeluaran' => $totalPengeluaran,
         'saldoAkhir' => $saldoAkhir,
+
         'filterBulan' => $request->input('bulan'),
         'filterTahun' => $request->input('tahun'),
+
+        'availableYears' => $availableYears,
+        'chartYear' => $chartYear,
+
         'chartData' => [
             'labels' => $labels,
             'pemasukan' => $masukBulanan,
             'pengeluaran' => $keluarBulanan,
         ],
     ]);
+
 })->name('pengunjung.dana');
+
 
 /*
 |--------------------------------------------------------------------------
@@ -198,4 +295,5 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::resource('tanaman', TanamanController::class);
     Route::resource('resep', ResepController::class);
     Route::resource('dana', TransaksiDanaController::class);
+
 });
