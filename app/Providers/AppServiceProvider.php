@@ -16,6 +16,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Membagikan data profil utama dan urutan galeri ke semua view.
         View::composer('*', function ($view) {
             // Bagikan profil utama dan galeri agar dapat dipakai oleh halaman publik.
             $view->with('profilUtama', ProfilDesa::where('is_utama', true)->first()

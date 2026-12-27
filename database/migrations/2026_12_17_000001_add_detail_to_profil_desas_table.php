@@ -8,6 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
+        // Menambahkan informasi lokasi, statistik, visi-misi, dan status profil utama.
         Schema::table('profil_desas', function (Blueprint $table) {
             $table->string('jam_operasional', 150)->nullable()->after('informasi_wisata');
             $table->string('maps_url', 2048)->nullable()->after('alamat');

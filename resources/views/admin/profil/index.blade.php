@@ -43,6 +43,7 @@
 @endif
 
 <!-- ======== FORM ======== -->
+{{-- Form ini digunakan untuk menambah profil baru atau mengubah profil terpilih. --}}
 <section class="ad-card" id="formProfil">
     <div class="ad-card-head">
         <h3>{{ $editing ? 'Ubah Profil Desa' : 'Form Profil Desa' }}</h3>
@@ -170,6 +171,7 @@
 </section>
 
 <!-- ======== TABEL ======== -->
+{{-- Tabel menampilkan seluruh profil beserta penanda profil utama dan aksi CRUD. --}}
 <section class="ad-card ad-card-table">
     <div class="ad-card-head">
         <h3>Tabel Profil Desa</h3>

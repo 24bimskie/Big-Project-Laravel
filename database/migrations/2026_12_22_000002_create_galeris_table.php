@@ -8,6 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
+        // Membuat tabel dokumentasi foto beserta urutan tampilannya.
         Schema::create('galeris', function (Blueprint $table) {
             $table->id();
             $table->string('judul', 150);

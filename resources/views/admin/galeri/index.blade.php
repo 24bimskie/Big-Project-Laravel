@@ -9,6 +9,7 @@
 @endpush
 
 @section('content')
+{{-- Header menampilkan batas jumlah foto dan ukuran unggahan yang diizinkan. --}}
 <div class="ad-page-head">
     <div>
         <h2>Galeri Desa Wisata</h2>

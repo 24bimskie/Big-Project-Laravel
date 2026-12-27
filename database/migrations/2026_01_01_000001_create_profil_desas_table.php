@@ -8,6 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
+        // Membuat struktur awal data profil desa dan foto utamanya.
         Schema::create('profil_desas', function (Blueprint $table) {
             $table->id();
             $table->string('nama_desa', 150);

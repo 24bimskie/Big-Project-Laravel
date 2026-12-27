@@ -10,8 +10,10 @@ class ProfilDesa extends Model
 {
     use HasFactory;
 
+    // Menghubungkan model dengan tabel profil desa wisata.
     protected $table = 'profil_desas';
 
+    // Kolom yang boleh diisi melalui create(), update(), dan form CRUD.
     protected $fillable = [
         'nama_desa',
         'deskripsi_desa',
@@ -31,11 +33,13 @@ class ProfilDesa extends Model
 
     protected function casts(): array
     {
+        // Menyajikan status profil utama sebagai nilai boolean.
         return [
             'is_utama' => 'boolean',
         ];
     }
 
+    // Menentukan URL foto profil yang tampil di halaman admin maupun pengunjung.
     public function getFotoUrlAttribute(): string
     {
         if ($this->foto && Storage::disk('public')->exists($this->foto)) {

@@ -172,6 +172,7 @@
     </section>
 
     <!-- GALERI FOTO DESA WISATA -->
+    {{-- Tampilkan dokumentasi galeri dari tabel galeris pada halaman beranda. --}}
     <section class="section-cream">
         <div class="container-app">
             <div class="section-header-center">
@@ -180,7 +181,14 @@
                 <p class="section-desc">Suasana kebun biofarmaka, praktik panen rimpang, dan lokakarya pengolahan jamu tradisional bersama warga desa.</p>
             </div>
 
-            <div class="gallery-grid">
+            <div class="gallery-carousel-toolbar">
+                <span><i data-lucide="move-horizontal"></i> Geser untuk melihat foto lainnya</span>
+                <div class="gallery-carousel-controls">
+                    <button type="button" data-gallery-scroll="prev" aria-label="Foto sebelumnya"><i data-lucide="arrow-left"></i></button>
+                    <button type="button" data-gallery-scroll="next" aria-label="Foto berikutnya"><i data-lucide="arrow-right"></i></button>
+                </div>
+            </div>
+            <div class="gallery-grid gallery-carousel" tabindex="0" aria-label="Galeri foto desa">
                 @forelse ($galeris as $galeri)
                     <div class="gallery-card">
                         <button type="button" class="gallery-image-button"
@@ -342,7 +350,14 @@
                 <p class="section-desc">Suasana kebun biofarmaka, kegiatan edukasi, dan pengelolaan tanaman obat.</p>
             </div>
 
-            <div class="gallery-grid">
+            <div class="gallery-carousel-toolbar">
+                <span><i data-lucide="move-horizontal"></i> Geser untuk melihat foto lainnya</span>
+                <div class="gallery-carousel-controls">
+                    <button type="button" data-gallery-scroll="prev" aria-label="Foto sebelumnya"><i data-lucide="arrow-left"></i></button>
+                    <button type="button" data-gallery-scroll="next" aria-label="Foto berikutnya"><i data-lucide="arrow-right"></i></button>
+                </div>
+            </div>
+            <div class="gallery-grid gallery-carousel" tabindex="0" aria-label="Galeri foto desa">
                 @forelse ($galeris as $galeri)
                     <div class="gallery-card">
                         <button type="button" class="gallery-image-button"
@@ -380,7 +395,14 @@
                 <p class="section-desc">Lihat suasana kebun, kegiatan edukasi, dan dokumentasi pengelolaan tanaman obat.</p>
             </div>
 
-            <div class="gallery-grid">
+            <div class="gallery-carousel-toolbar">
+                <span><i data-lucide="move-horizontal"></i> Geser untuk melihat foto lainnya</span>
+                <div class="gallery-carousel-controls">
+                    <button type="button" data-gallery-scroll="prev" aria-label="Foto sebelumnya"><i data-lucide="arrow-left"></i></button>
+                    <button type="button" data-gallery-scroll="next" aria-label="Foto berikutnya"><i data-lucide="arrow-right"></i></button>
+                </div>
+            </div>
+            <div class="gallery-grid gallery-carousel" tabindex="0" aria-label="Galeri foto desa">
                 @forelse ($galeris as $galeri)
                     <div class="gallery-card">
                         <button type="button" class="gallery-image-button"
@@ -778,13 +800,22 @@
     <div class="gallery-lightbox-dialog">
         <div class="gallery-lightbox-image-wrap">
             <img id="galleryLightboxImage" src="" alt="">
-            <button type="button" class="modal-close-btn" onclick="closeModal('galleryImageModal')" aria-label="Tutup foto">
+            <button type="button" class="gallery-lightbox-nav gallery-lightbox-prev" id="galleryLightboxPrev" aria-label="Foto sebelumnya">
+                <i data-lucide="chevron-left"></i>
+            </button>
+            <button type="button" class="gallery-lightbox-nav gallery-lightbox-next" id="galleryLightboxNext" aria-label="Foto berikutnya">
+                <i data-lucide="chevron-right"></i>
+            </button>
+            <button type="button" class="modal-close-btn" id="galleryLightboxClose" onclick="closeModal('galleryImageModal')" aria-label="Tutup foto">
                 <i data-lucide="x"></i>
             </button>
         </div>
         <div class="gallery-lightbox-caption">
-            <h2 id="galleryLightboxTitle"></h2>
-            <p id="galleryLightboxDescription"></p>
+            <div>
+                <h2 id="galleryLightboxTitle"></h2>
+                <p id="galleryLightboxDescription"></p>
+            </div>
+            <span id="galleryLightboxCount" class="gallery-lightbox-count" aria-live="polite"></span>
         </div>
     </div>
 </div>

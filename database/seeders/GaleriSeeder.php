@@ -64,7 +64,7 @@ class GaleriSeeder extends Seeder
 
         $disk = Storage::disk('public');
 
-        // Vérifier toutes les images avant de modifier la base.
+        // Pastikan semua foto demo tersedia sebelum mengubah data database.
         foreach ($photos as $photo) {
             $source = public_path(
                 'images/demo-galeri/'.$photo['file']
@@ -72,12 +72,12 @@ class GaleriSeeder extends Seeder
 
             if (! is_file($source)) {
                 throw new RuntimeException(
-                    'Image introuvable : '.$source
+                    'Foto demo tidak ditemukan: '.$source
                 );
             }
         }
 
-        // Respecter la limite de huit photos.
+        // Batasi total galeri agar tidak melebihi delapan foto.
         $missing = collect($photos)->filter(
             fn ($photo) => ! Galeri::where(
                 'judul',
@@ -87,7 +87,7 @@ class GaleriSeeder extends Seeder
 
         if (Galeri::count() + $missing->count() > 8) {
             $this->command?->warn(
-                'Galerie non modifiée : la limite de 8 photos serait dépassée.'
+                'Galeri tidak diubah: penambahan data akan melampaui batas 8 foto.'
             );
 
             return;
@@ -100,19 +100,19 @@ class GaleriSeeder extends Seeder
 
             $target = 'galeri-desa/'.$photo['file'];
 
-            // Copier l'image dans le stockage public.
+            // Salin foto demo ke storage publik jika file belum tersedia.
             if (! $disk->exists($target)) {
                 $contents = file_get_contents($source);
 
                 if ($contents === false ||
                     ! $disk->put($target, $contents)) {
                     throw new RuntimeException(
-                        'Impossible de copier : '.$photo['file']
+                        'Gagal menyalin foto: '.$photo['file']
                     );
                 }
             }
 
-            // Ne pas modifier ni dupliquer les données existantes.
+            // Hindari mengubah atau menduplikasi foto yang sudah ada.
             if (! Galeri::where(
                 'judul',
                 $photo['judul']
@@ -125,17 +125,17 @@ class GaleriSeeder extends Seeder
                 ]);
 
                 $this->command?->info(
-                    'Ajout : '.$photo['judul']
+                    'Ditambahkan: '.$photo['judul']
                 );
             } else {
                 $this->command?->line(
-                    'Déjà présente : '.$photo['judul']
+                    'Sudah tersedia: '.$photo['judul']
                 );
             }
         }
 
         $this->command?->info(
-            'Vérification de la galerie terminée.'
+            'Pemeriksaan data galeri selesai.'
         );
     }
 }

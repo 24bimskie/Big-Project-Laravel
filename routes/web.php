@@ -72,6 +72,7 @@ Route::get('/', function () {
 
 // Halaman profil hanya menampilkan satu profil utama, dengan profil terbaru sebagai fallback.
 Route::get('/profil-desa', function () {
+    // Ambil satu profil utama untuk ditampilkan sebagai profil publik.
     $profilUtama = ProfilDesa::where('is_utama', true)->first()
         ?? ProfilDesa::latest()->first();
     $profils = $profilUtama ? collect([$profilUtama]) : collect();
@@ -150,9 +151,7 @@ Route::get('/resep-herbal', function (Request $request) {
 
 
 /*
-|--------------------------------------------------------------------------
 | Halaman Publik Dana Desa
-|--------------------------------------------------------------------------
 */
 
 Route::get('/dana-desa', function (Request $request) {
@@ -269,14 +268,14 @@ Route::get('/dana-desa', function (Request $request) {
 
 
 /*
-|--------------------------------------------------------------------------
 | Halaman Admin & Resource CRUD
-|--------------------------------------------------------------------------
 */
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('/dashboard', [TransaksiDanaController::class, 'dashboard'])->name('dashboard');
 
+    // Mengelola data profil desa melalui operasi tambah, ubah, dan hapus.
     Route::resource('profil', ProfilDesaController::class);
+    // Mengelola foto galeri melalui operasi tambah, ubah, dan hapus.
     Route::resource('galeri', GaleriController::class)->except(['create', 'show', 'edit']);
     Route::resource('tanaman', TanamanController::class);
     Route::resource('resep', ResepController::class);

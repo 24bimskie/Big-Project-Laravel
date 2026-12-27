@@ -10,8 +10,10 @@ class Galeri extends Model
 {
     use HasFactory;
 
+    // Menghubungkan model dengan tabel foto galeri desa.
     protected $table = 'galeris';
 
+    // Kolom yang boleh diisi dari form tambah dan ubah galeri.
     protected $fillable = [
         'judul',
         'keterangan',
@@ -21,6 +23,7 @@ class Galeri extends Model
 
     public function getFotoUrlAttribute(): string
     {
+        // Gunakan foto yang tersimpan jika file masih tersedia.
         if ($this->foto && Storage::disk('public')->exists($this->foto)) {
             return Storage::url($this->foto);
         }

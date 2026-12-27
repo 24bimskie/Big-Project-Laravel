@@ -149,6 +149,7 @@ class GaleriController extends Controller
 
     private function insertWithUniqueOrder($existing, array &$validated): void
     {
+        // Hitung posisi baru berdasarkan urutan yang diminta admin.
         $wanted = $validated['urutan'];
         $this->normalizeOrders($existing);
 
@@ -163,6 +164,7 @@ class GaleriController extends Controller
 
     private function normalizeOrders($items): void
     {
+        // Rapikan urutan setelah foto ditambah, diubah, atau dihapus.
         $items = $items->sortBy([
             ['urutan', 'asc'],
             ['id', 'asc'],

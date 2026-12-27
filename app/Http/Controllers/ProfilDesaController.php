@@ -162,6 +162,7 @@ class ProfilDesaController extends Controller
     // Aturan validasi yang sama dipakai oleh store dan update.
     private function validatedData(Request $request): array
     {
+        // Validasi memastikan hanya data profil yang sah yang disimpan ke database.
         $validated = $request->validate([
             'nama_desa' => ['required', 'string', 'max:150'],
             'deskripsi_desa' => ['required', 'string'],
