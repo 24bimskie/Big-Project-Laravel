@@ -51,7 +51,7 @@ class ResepController extends Controller
             $validated['foto'] = $request->file('foto')->store('resep', 'public');
         }
 
-        Resep::create($validated);
+        Resep::create($validated); // menyimpan
 
         return redirect()
             ->route('admin.resep.index')

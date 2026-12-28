@@ -28,7 +28,7 @@ class Resep extends Model
         return $this->belongsTo(Tanaman::class, 'tanaman_id');
     }
 
-    public function getFotoUrlAttribute(): string
+    public function getFotoUrlAttribute(): string //accessor
     {
         if ($this->foto && Storage::disk('public')->exists($this->foto)) {
             return Storage::url($this->foto);

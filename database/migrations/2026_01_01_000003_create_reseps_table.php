@@ -10,10 +10,7 @@ return new class extends Migration
     {
         Schema::create('reseps', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('tanaman_id')
-                ->nullable()
-                ->constrained('tanamans')
-                ->nullOnDelete();
+            $table->foreignId('tanaman_id')->nullable()->constrained('tanamans')->nullOnDelete();
             $table->string('nama_resep', 150);
             $table->text('deskripsi')->nullable();
             $table->text('bahan');
